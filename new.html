@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Smooth Scroll Gallery</title>
+    <style>
+      /* BASIC RESET */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        font-family:
+          system-ui,
+          -apple-system,
+          sans-serif;
+      }
+
+      /* GALLERY SECTION STYLES */
+      .smooth-gallery-section {
+        position: relative;
+        width: 100%;
+        min-height: 300vh;
+        background: #ffffff;
+        overflow: hidden;
+      }
+
+      .gallery-sticky-wrapper {
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+      }
+
+      .gallery-top-shadow {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 400px;
+        background: linear-gradient(
+          to bottom,
+          rgba(255, 255, 255, 1) 0%,
+          rgba(255, 255, 255, 0.8) 50%,
+          rgba(255, 255, 255, 0) 100%
+        );
+        z-index: 10;
+        pointer-events: none;
+      }
+
+      .gallery-header {
+        position: absolute;
+        top: 100px;
+        left: 0;
+        right: 0;
+        text-align: center;
+        z-index: 20;
+        padding: 0 20px;
+      }
+
+      .gallery-title {
+        font-size: 48px;
+        color: #ff0000;
+        margin-bottom: 30px;
+        line-height: 1.2;
+        font-weight: 700;
+      }
+
+      .gallery-button {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        background: #fffef2;
+        color: #1d322d;
+        text-decoration: none;
+        padding: 14px 28px;
+        border-radius: 10px;
+        font-weight: 600;
+        font-size: 16px;
+        transition: all 0.3s ease;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      }
+
+      .gallery-button:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+      }
+
+      .btn-icon {
+        width: 20px;
+        height: 20px;
+        transform: rotate(-90deg);
+      }
+
+      .btn-icon svg {
+        width: 100%;
+        height: 100%;
+        fill: #1d322d;
+      }
+
+      .gallery-columns-wrapper {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        display: flex;
+        gap: 15px;
+        padding: 220px 40px 40px;
+        pointer-events: none;
+      }
+
+      .gallery-column {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+        will-change: transform;
+      }
+
+      .gallery-image {
+        position: relative;
+        border-radius: 12px;
+        overflow: hidden;
+        aspect-ratio: 3/4;
+        background: #f5f5f5;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+        transition:
+          transform 0.3s ease,
+          box-shadow 0.3s ease;
+      }
+
+      .gallery-image:hover {
+        transform: scale(1.05);
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+        z-index: 10;
+      }
+
+      .gallery-image img {
+        width: 100%;
+        height: 400px;
+        object-fit: cover;
+        display: block;
+        transition: transform 0.5s ease;
+      }
+
+      .gallery-image:hover img {
+        transform: scale(1.1);
+      }
+
+      /* Different starting positions */
+      .col-1 {
+        transform: translateY(0px);
+      }
+      .col-2 {
+        transform: translateY(50px);
+      }
+      .col-3 {
+        transform: translateY(0px);
+      }
+      .col-4 {
+        transform: translateY(50px);
+      }
+
+      /* Responsive */
+      @media (max-width: 768px) {
+        .gallery-title {
+          font-size: 28px;
+        }
+        .gallery-header {
+          top: 80px;
+        }
+        .gallery-columns-wrapper {
+          gap: 8px;
+          padding: 180px 15px 15px;
+        }
+        .gallery-column.col-3,
+        .gallery-column.col-4 {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- GALLERY SECTION -->
+    <section class="smooth-gallery-section" id="gallery">
+      <div class="gallery-sticky-wrapper">
+        <div class="gallery-top-shadow"></div>
+
+        <div class="gallery-header">
+          <h2 class="gallery-title">
+            Get inspired by our <br />1000+ project images
+          </h2>
+          <a href="./albums" class="gallery-button">
+            <span class="btn-text">Explore Gallery</span>
+            <span class="btn-icon">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"
+                />
+              </svg>
+            </span>
+          </a>
+        </div>
+
+        <div class="gallery-columns-wrapper" id="galleryColumns">
+          <!-- Columns content same as above -->
+          <!-- Column 1 -->
+          <div class="gallery-column col-1">
+            <div class="gallery-image">
+              <img
+                src="https://framerusercontent.com/images/XTk4EwB16bk3VdnKydseDwSNRRM.png"
+                alt="Gallery Image"
+              />
+            </div>
+            <div class="gallery-image">
+              <img
+                src="https://framerusercontent.com/images/yHeF1Qcvc5HuNjQWRq523JqVx8.png"
+                alt="Gallery Image"
+              />
+            </div>
+            <div class="gallery-image">
+              <img
+                src="https://framerusercontent.com/images/W6KrjFQb3OiSG2mN7jueyAGEN2E.png"
+                alt="Gallery Image"
+              />
+            </div>
+            <div class="gallery-image">
+              <img
+                src="https://framerusercontent.com/images/xeh7Z1OdMj8GaN7CHhu8NMbtgPY.png"
+                alt="Gallery Image"
+              />
+            </div>
+            <div class="gallery-image">
+              <img
+                src="https://framerusercontent.com/images/NR5JsVFREF7SrONe9rFAgyGGY.png"
+                alt="Gallery Image"
+              />
+            </div>
+          </div>
+
+          <!-- Column 2 -->
+          <div class="gallery-column col-2">
+            <div class="gallery-image">
+              <img
+                src="https://framerusercontent.com/images/3iQK5MwGJtt2v60Vzt1htmqE8a0.png"
+                alt="Gallery Image"
+              />
+            </div>
+            <div class="gallery-image">
+              <img
+                src="https://framerusercontent.com/images/R1xiPzVto6KGVuf95VmhvOr46o.png"
+                alt="Gallery Image"
+              />
+            </div>
+            <div class="gallery-image">
+              <img
+                src="https://framerusercontent.com/images/fl3quwpNr9fu6meA73URhFRJyM.png"
+                alt="Gallery Image"
+              />
+            </div>
+            <div class="gallery-image">
+              <img
+                src="https://framerusercontent.com/images/Hx5uBCa8lwqvIFYoOoNp78G1lw.png"
+                alt="Gallery Image"
+              />
+            </div>
+            <div class="gallery-image">
+              <img
+                src="https://framerusercontent.com/images/0eV99lWGxbzsaBLMUoetJNFy1E.png"
+                alt="Gallery Image"
+              />
+            </div>
+          </div>
+
+          <!-- Column 3 -->
+          <div class="gallery-column col-3">
+            <div class="gallery-image">
+              <img
+                src="https://framerusercontent.com/images/pRQE4nBUgsAtdnnF0aN6qf00iM.png"
+                alt="Gallery Image"
+              />
+            </div>
+            <div class="gallery-image">
+              <img
+                src="https://framerusercontent.com/images/A14TKUhwsiU5R5T2bjCgKgkXUY.png"
+                alt="Gallery Image"
+              />
+            </div>
+            <div class="gallery-image">
+              <img
+                src="https://framerusercontent.com/images/PHkpnuAqEt7gQBD4TA0TCkEZZoY.png"
+                alt="Gallery Image"
+              />
+            </div>
+            <div class="gallery-image">
+              <img
+                src="https://framerusercontent.com/images/A14TKUhwsiU5R5T2bjCgKgkXUY.png"
+                alt="Gallery Image"
+              />
+            </div>
+            <div class="gallery-image">
+              <img
+                src="https://framerusercontent.com/images/Hx5uBCa8lwqvIFYoOoNp78G1lw.png"
+                alt="Gallery Image"
+              />
+            </div>
+          </div>
+
+          <!-- Column 4 -->
+          <div class="gallery-column col-4">
+            <div class="gallery-image">
+              <img
+                src="https://framerusercontent.com/images/sPDsRUjc0hIy9pFfEYcXo04Ak.png"
+                alt="Gallery Image"
+              />
+            </div>
+            <div class="gallery-image">
+              <img
+                src="https://framerusercontent.com/images/HwIMrTzGhmdQCVpT2114cxi6t7Q.png"
+                alt="Gallery Image"
+              />
+            </div>
+            <div class="gallery-image">
+              <img
+                src="https://framerusercontent.com/images/DVnEBjKuT0jJ271iRew2FsgyRM.png"
+                alt="Gallery Image"
+              />
+            </div>
+            <div class="gallery-image">
+              <img
+                src="https://framerusercontent.com/images/mVXXPg7Q3punNpWhj0NWZfIG3To.png"
+                alt="Gallery Image"
+              />
+            </div>
+            <div class="gallery-image">
+              <img
+                src="https://framerusercontent.com/images/6TM9uezatrcdK2umpFrJehwaP64.png"
+                alt="Gallery Image"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <script>
+      // Simple and Effective Gallery Scroll
+      document.addEventListener("DOMContentLoaded", function () {
+        // const gallery = document.querySelector(".smooth-gallery-section");
+        const columns = document.querySelectorAll(".gallery-column");
+        const wrapper = document.getElementById("galleryColumns");
+
+        if (!gallery || columns.length === 0) return;
+
+        // Set heights
+        function setHeights() {
+          const colHeight = columns[0].scrollHeight;
+          const vh = window.innerHeight;
+
+          gallery.style.minHeight = colHeight + vh + "px";
+          if (wrapper) wrapper.style.height = colHeight + vh * 0.5 + "px";
+        }
+
+        // Update columns on scroll
+        function updateScroll() {
+          const rect = gallery.getBoundingClientRect();
+          const vh = window.innerHeight;
+
+          let progress = 0;
+          if (rect.top <= 0 && rect.bottom >= vh) {
+            progress = Math.abs(rect.top) / (rect.height - vh);
+          } else if (rect.top > 0) {
+            progress = 0;
+          } else {
+            progress = 1;
+          }
+
+          progress = Math.max(0, Math.min(1, progress));
+
+          columns.forEach((col, i) => {
+            const colHeight = col.scrollHeight;
+            const maxScroll = colHeight - vh;
+            const speeds = [0.85, 0.65, 0.95, 0.75];
+            const offsets = [0, 50, 0, 50];
+
+            const speed = speeds[i] || 0.8;
+            const offset = offsets[i] || 0;
+            const translateY = -progress * maxScroll * speed - offset;
+
+            col.style.transform = `translateY(${translateY}px)`;
+            col.style.transition = "transform 0.2s ease-out";
+          });
+        }
+
+        // Initialize
+        setHeights();
+        updateScroll();
+
+        // Event listeners
+        window.addEventListener("scroll", updateScroll, { passive: true });
+        window.addEventListener(
+          "resize",
+          () => {
+            setHeights();
+            updateScroll();
+          },
+          { passive: true },
+        );
+      });
+    </script>
+  </body>
+</html>

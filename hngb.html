@@ -1,0 +1,586 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Smooth Gallery Scroll</title>
+    <style>
+      /* BASIC RESET */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family:
+          -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        background: #f8f9fa;
+        overflow-x: hidden;
+      }
+
+      /* BEFORE GALLERY */
+      .before-gallery {
+        height: 100vh;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        color: white;
+      }
+
+      .before-gallery h1 {
+        font-size: 48px;
+        margin-bottom: 20px;
+      }
+
+      /* GALLERY SECTION - MAIN */
+      .gallery-main {
+        position: relative;
+        width: 100%;
+        height: 300vh; /* পুরো সেকশন স্ক্রল হবে */
+        background: white;
+      }
+
+      .gallery-inner {
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        width: 100%;
+        overflow: hidden;
+      }
+
+      /* HEADER */
+      .gallery-header {
+        position: absolute;
+        top: 100px;
+        left: 0;
+        right: 0;
+        text-align: center;
+        z-index: 100;
+        padding: 0 20px;
+      }
+
+      .gallery-title {
+        font-size: 56px;
+        color: #ff0000;
+        margin-bottom: 30px;
+        font-weight: 800;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+      }
+
+      .gallery-btn {
+        display: inline-block;
+        background: #fffef2;
+        color: #1d322d;
+        padding: 16px 32px;
+        border-radius: 10px;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 16px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        transition: all 0.3s ease;
+      }
+
+      .gallery-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+      }
+
+      /* COLUMNS CONTAINER */
+      .columns-box {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 100vh;
+        padding: 250px 40px 40px;
+        z-index: 10;
+      }
+
+      .columns-grid {
+        display: flex;
+        gap: 20px;
+        height: 100%;
+      }
+
+      .single-column {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      /* IMAGE CARDS - FIXED */
+      .image-card {
+        position: relative;
+        border-radius: 15px;
+        overflow: hidden;
+        height: 400px;
+        background: #f0f0f0;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+      }
+
+      .image-card img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      /* Different starting positions */
+      .col-1 {
+        transform: translateY(0px);
+      }
+      .col-2 {
+        transform: translateY(40px);
+      }
+      .col-3 {
+        transform: translateY(0px);
+      }
+      .col-4 {
+        transform: translateY(40px);
+      }
+
+      /* AFTER GALLERY */
+      .after-gallery {
+        height: 100vh;
+        background: #1a1a1a;
+        color: white;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+      }
+
+      .after-gallery h2 {
+        font-size: 36px;
+        margin-bottom: 20px;
+      }
+
+      /* Responsive */
+      @media (max-width: 1200px) {
+        .gallery-title {
+          font-size: 48px;
+        }
+
+        .columns-box {
+          padding: 250px 30px 30px;
+        }
+
+        .image-card {
+          height: 350px;
+        }
+      }
+
+      @media (max-width: 992px) {
+        .gallery-main {
+          height: 250vh;
+        }
+
+        .gallery-title {
+          font-size: 40px;
+        }
+
+        .columns-box {
+          padding: 220px 20px 20px;
+        }
+
+        .single-column:nth-child(4) {
+          display: none;
+        }
+
+        .image-card {
+          height: 300px;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .gallery-main {
+          height: 200vh;
+        }
+
+        .gallery-title {
+          font-size: 32px;
+        }
+
+        .gallery-header {
+          top: 80px;
+        }
+
+        .columns-box {
+          padding: 200px 15px 15px;
+        }
+
+        .columns-grid {
+          gap: 10px;
+        }
+
+        .single-column:nth-child(3) {
+          display: none;
+        }
+
+        .image-card {
+          height: 250px;
+          border-radius: 10px;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .gallery-title {
+          font-size: 28px;
+        }
+
+        .columns-box {
+          padding: 180px 10px 10px;
+        }
+
+        .image-card {
+          height: 200px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- BEFORE GALLERY -->
+    <section class="before-gallery">
+      <h1>Scroll Down</h1>
+      <p>Scroll through the gallery section to see the effect</p>
+    </section>
+
+    <!-- GALLERY SECTION -->
+    <section class="gallery-main" id="gallery">
+      <div class="gallery-inner">
+        <!-- Header -->
+        <div class="gallery-header">
+          <h2 class="gallery-title">
+            Get inspired by our<br />1000+ project images
+          </h2>
+          <a href="#" class="gallery-btn">Explore Gallery</a>
+        </div>
+
+        <!-- Columns Container -->
+        <div class="columns-box" id="columnsBox">
+          <div class="columns-grid">
+            <!-- Column 1 -->
+            <div class="single-column col-1">
+              <div class="image-card">
+                <img
+                  src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                  alt="Image 1"
+                />
+              </div>
+              <div class="image-card">
+                <img
+                  src="https://images.unsplash.com/photo-1519681393784-d120267933ba?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                  alt="Image 2"
+                />
+              </div>
+              <div class="image-card">
+                <img
+                  src="https://images.unsplash.com/photo-1518837695005-2083093ee35b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                  alt="Image 3"
+                />
+              </div>
+              <div class="image-card">
+                <img
+                  src="https://images.unsplash.com/photo-1519996529931-28324d5a630e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                  alt="Image 4"
+                />
+              </div>
+              <div class="image-card">
+                <img
+                  src="https://images.unsplash.com/photo-1518709268805-4e9042af2176?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                  alt="Image 5"
+                />
+              </div>
+            </div>
+
+            <!-- Column 2 -->
+            <div class="single-column col-2">
+              <div class="image-card">
+                <img
+                  src="https://images.unsplash.com/photo-1465146344425-f00d5f5c8f07?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                  alt="Image 6"
+                />
+              </div>
+              <div class="image-card">
+                <img
+                  src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                  alt="Image 7"
+                />
+              </div>
+              <div class="image-card">
+                <img
+                  src="https://images.unsplash.com/photo-1501854140801-50d01698950b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                  alt="Image 8"
+                />
+              </div>
+              <div class="image-card">
+                <img
+                  src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                  alt="Image 9"
+                />
+              </div>
+              <div class="image-card">
+                <img
+                  src="https://images.unsplash.com/photo-1439066615861-d1af74d74000?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                  alt="Image 10"
+                />
+              </div>
+            </div>
+
+            <!-- Column 3 -->
+            <div class="single-column col-3">
+              <div class="image-card">
+                <img
+                  src="https://images.unsplash.com/photo-1475924156734-496f6cac6ec1?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                  alt="Image 11"
+                />
+              </div>
+              <div class="image-card">
+                <img
+                  src="https://images.unsplash.com/photo-1502082553048-f009c37129b9?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                  alt="Image 12"
+                />
+              </div>
+              <div class="image-card">
+                <img
+                  src="https://images.unsplash.com/photo-1493246507139-91e8fad9978e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                  alt="Image 13"
+                />
+              </div>
+              <div class="image-card">
+                <img
+                  src="https://images.unsplash.com/photo-1519904981063-b0cf448d479e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                  alt="Image 14"
+                />
+              </div>
+              <div class="image-card">
+                <img
+                  src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                  alt="Image 15"
+                />
+              </div>
+            </div>
+
+            <!-- Column 4 -->
+            <div class="single-column col-4">
+              <div class="image-card">
+                <img
+                  src="https://images.unsplash.com/photo-1505142468610-359e7d316be0?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                  alt="Image 16"
+                />
+              </div>
+              <div class="image-card">
+                <img
+                  src="https://images.unsplash.com/photo-1468276311594-df7cb65d8df6?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                  alt="Image 17"
+                />
+              </div>
+              <div class="image-card">
+                <img
+                  src="https://images.unsplash.com/photo-1439066615861-d1af74d74000?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                  alt="Image 18"
+                />
+              </div>
+              <div class="image-card">
+                <img
+                  src="https://images.unsplash.com/photo-1501854140801-50d01698950b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                  alt="Image 19"
+                />
+              </div>
+              <div class="image-card">
+                <img
+                  src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                  alt="Image 20"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AFTER GALLERY -->
+    <section class="after-gallery">
+      <h2>Gallery Complete!</h2>
+      <p>You've scrolled through all images</p>
+    </section>
+
+    <script>
+      // SIMPLE AND SMOOTH GALLERY SCROLL
+      document.addEventListener("DOMContentLoaded", function () {
+        console.log("Gallery script loaded");
+
+        const gallery = document.querySelector(".gallery-main");
+        const columns = document.querySelectorAll(".single-column");
+        const columnsBox = document.getElementById("columnsBox");
+
+        if (!gallery || columns.length === 0) {
+          console.log("No gallery found");
+          return;
+        }
+
+        // Set proper heights
+        function setupGallery() {
+          // Get image card height
+          const card = document.querySelector(".image-card");
+          if (!card) return;
+
+          const cardHeight = card.offsetHeight;
+          const gap = 20;
+          const cardsPerColumn = 5;
+
+          // Calculate total column height
+          const columnHeight =
+            cardHeight * cardsPerColumn + gap * (cardsPerColumn - 1);
+
+          // Get viewport height
+          const vh = window.innerHeight;
+
+          // Set gallery height = viewport + column height
+          gallery.style.height = vh + columnHeight + "px";
+
+          // Set columns box height
+          if (columnsBox) {
+            columnsBox.style.height = vh + columnHeight + "px";
+          }
+
+          console.log("Gallery setup complete", {
+            cardHeight: cardHeight,
+            columnHeight: columnHeight,
+            galleryHeight: gallery.style.height,
+          });
+        }
+
+        // Smooth scroll function
+        function updateScroll() {
+          const galleryRect = gallery.getBoundingClientRect();
+          const vh = window.innerHeight;
+
+          // Calculate scroll progress (0 to 1)
+          let progress = 0;
+
+          if (galleryRect.top < 0 && galleryRect.bottom > vh) {
+            // Gallery is in viewport
+            const scrollDistance = Math.abs(galleryRect.top);
+            const totalScrollDistance = galleryRect.height - vh;
+            progress = scrollDistance / totalScrollDistance;
+          } else if (galleryRect.top >= 0) {
+            // Gallery not yet reached
+            progress = 0;
+          } else {
+            // Gallery passed
+            progress = 1;
+          }
+
+          // Clamp between 0 and 1
+          progress = Math.max(0, Math.min(1, progress));
+
+          // Apply easing for smoothness
+          progress = easeInOutCubic(progress);
+
+          // Update each column
+          columns.forEach((column, index) => {
+            // Get column items
+            const cards = column.querySelectorAll(".image-card");
+            if (cards.length === 0) return;
+
+            // Calculate column height
+            const cardHeight = cards[0].offsetHeight;
+            const gap = 20;
+            const columnHeight =
+              cardHeight * cards.length + gap * (cards.length - 1);
+
+            // Calculate max scroll
+            const maxScroll = columnHeight - vh;
+
+            // Different speeds for parallax
+            const speeds = [0.8, 0.6, 0.9, 0.7];
+            const speed = speeds[index] || 0.75;
+
+            // Calculate translateY
+            const translateY = -progress * maxScroll * speed;
+
+            // Apply transform
+            column.style.transform = `translateY(${translateY}px)`;
+            column.style.transition =
+              "transform 0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94)";
+          });
+        }
+
+        // Easing function
+        function easeInOutCubic(t) {
+          return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+        }
+
+        // Initialize
+        setupGallery();
+        updateScroll();
+
+        // Add event listeners
+        window.addEventListener("scroll", updateScroll);
+        window.addEventListener("resize", function () {
+          setupGallery();
+          updateScroll();
+        });
+
+        // Button click
+        const galleryBtn = document.querySelector(".gallery-btn");
+        if (galleryBtn) {
+          galleryBtn.addEventListener("click", function (e) {
+            e.preventDefault();
+            alert("Gallery button clicked!");
+          });
+        }
+
+        // Ensure images load
+        const images = document.querySelectorAll(".image-card img");
+        images.forEach((img) => {
+          img.onload = function () {
+            console.log("Image loaded:", this.src);
+            this.parentElement.style.opacity = "1";
+          };
+          img.onerror = function () {
+            console.log("Image failed:", this.src);
+            this.parentElement.innerHTML =
+              '<div style="display: flex; align-items: center; justify-content: center; height: 100%; color: #666;">Image</div>';
+          };
+          img.parentElement.style.opacity = "0.8";
+          img.parentElement.style.transition = "opacity 0.3s ease";
+        });
+
+        console.log("Gallery ready to scroll!");
+      });
+
+      // Backup function if images don't load
+      window.addEventListener("load", function () {
+        setTimeout(function () {
+          const images = document.querySelectorAll(".image-card img");
+          let loaded = 0;
+          let total = images.length;
+
+          images.forEach((img) => {
+            if (img.complete && img.naturalHeight !== 0) {
+              loaded++;
+            }
+          });
+
+          console.log(`Images loaded: ${loaded}/${total}`);
+
+          if (loaded < total) {
+            console.log("Some images failed to load");
+          }
+        }, 1000);
+      });
+    </script>
+  </body>
+</html>

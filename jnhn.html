@@ -1,0 +1,748 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Smooth Scroll Gallery</title>
+    <style>
+      /* BASIC RESET */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family:
+          -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu,
+          sans-serif;
+        background: #f8f8f8;
+        line-height: 1.6;
+      }
+
+      /* DUMMY CONTENT */
+      .hero-section {
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+      }
+
+      .hero-section h1 {
+        font-size: 3rem;
+        margin-bottom: 1rem;
+      }
+
+      /* GALLERY SECTION - FIXED */
+      .gallery-section {
+        position: relative;
+        width: 100%;
+        min-height: 150vh;
+        background: white;
+        overflow: visible;
+      }
+
+      .gallery-sticky-container {
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        width: 100%;
+        overflow: hidden;
+      }
+
+      /* Shadow Effect */
+      .gallery-shadow {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 250px;
+        background: linear-gradient(
+          to bottom,
+          rgba(255, 255, 255, 1) 0%,
+          rgba(255, 255, 255, 0.9) 50%,
+          rgba(255, 255, 255, 0) 100%
+        );
+        z-index: 10;
+        pointer-events: none;
+      }
+
+      /* Header Content */
+      .gallery-header {
+        position: absolute;
+        top: 100px;
+        left: 0;
+        right: 0;
+        text-align: center;
+        z-index: 20;
+        padding: 0 20px;
+      }
+
+      .gallery-title {
+        font-size: 3.5rem;
+        color: #ff0000;
+        margin-bottom: 2rem;
+        line-height: 1.2;
+        font-weight: 800;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+      }
+
+      /* Explore Button */
+      .explore-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        background: #fffef2;
+        color: #1d322d;
+        text-decoration: none;
+        padding: 16px 32px;
+        border-radius: 12px;
+        font-weight: 600;
+        font-size: 1.1rem;
+        transition: all 0.3s ease;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        border: 2px solid transparent;
+      }
+
+      .explore-btn:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+        background: #fff;
+        border-color: #ff0000;
+      }
+
+      .btn-icon {
+        width: 24px;
+        height: 24px;
+        transform: rotate(-90deg);
+        transition: transform 0.3s ease;
+      }
+
+      .explore-btn:hover .btn-icon {
+        transform: rotate(-90deg) translateX(5px);
+      }
+
+      .btn-icon svg {
+        width: 100%;
+        height: 100%;
+        fill: #1d322d;
+      }
+
+      /* Image Columns Container */
+      .columns-container {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 100vh;
+        display: flex;
+        gap: 20px;
+        padding: 250px 50px 50px;
+        z-index: 1;
+      }
+
+      /* Individual Columns */
+      .image-column {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      /* Image Items - FIXED */
+      .image-item {
+        position: relative;
+        border-radius: 16px;
+        overflow: hidden;
+        height: 450px;
+        background: linear-gradient(45deg, #f0f0f0, #e0e0e0);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      }
+
+      /* IMAGE FIX - This ensures images show */
+      .image-item img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        transition: transform 0.8s ease;
+      }
+
+      .image-item:hover {
+        transform: scale(1.05) translateY(-10px);
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+        z-index: 100;
+      }
+
+      .image-item:hover img {
+        transform: scale(1.1);
+      }
+
+      /* Different column starting positions */
+      .image-column:nth-child(1) {
+        transform: translateY(0);
+      }
+
+      .image-column:nth-child(2) {
+        transform: translateY(60px);
+      }
+
+      .image-column:nth-child(3) {
+        transform: translateY(0);
+      }
+
+      .image-column:nth-child(4) {
+        transform: translateY(60px);
+      }
+
+      /* Loading state for images */
+      .image-item.loading::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: linear-gradient(
+          90deg,
+          #f0f0f0 25%,
+          #e0e0e0 50%,
+          #f0f0f0 75%
+        );
+        background-size: 200% 100%;
+        animation: loading 1.5s infinite;
+        z-index: 1;
+      }
+
+      @keyframes loading {
+        0% {
+          background-position: -200% 0;
+        }
+        100% {
+          background-position: 200% 0;
+        }
+      }
+
+      /* FOOTER SECTION */
+      .footer-section {
+        height: 50vh;
+        background: #1a1a1a;
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+      }
+
+      /* Responsive Design */
+      @media (max-width: 1200px) {
+        .gallery-title {
+          font-size: 3rem;
+        }
+
+        .columns-container {
+          gap: 15px;
+          padding: 250px 30px 30px;
+        }
+
+        .image-item {
+          height: 400px;
+        }
+      }
+
+      @media (max-width: 992px) {
+        .gallery-title {
+          font-size: 2.5rem;
+        }
+
+        .columns-container {
+          gap: 12px;
+          padding: 220px 20px 20px;
+        }
+
+        .image-column:nth-child(4) {
+          display: none;
+        }
+
+        .image-item {
+          height: 350px;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .gallery-section {
+          min-height: 120vh;
+        }
+
+        .gallery-title {
+          font-size: 2rem;
+        }
+
+        .gallery-header {
+          top: 80px;
+        }
+
+        .explore-btn {
+          padding: 14px 28px;
+          font-size: 1rem;
+        }
+
+        .columns-container {
+          gap: 10px;
+          padding: 200px 15px 15px;
+        }
+
+        .image-column:nth-child(3) {
+          display: none;
+        }
+
+        .image-item {
+          height: 300px;
+          border-radius: 12px;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .gallery-title {
+          font-size: 1.8rem;
+        }
+
+        .explore-btn {
+          padding: 12px 24px;
+          font-size: 0.9rem;
+        }
+
+        .columns-container {
+          gap: 8px;
+          padding: 180px 10px 10px;
+        }
+
+        .image-item {
+          height: 250px;
+        }
+      }
+
+      /* Scroll Indicator */
+      .scroll-indicator {
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        width: 50px;
+        height: 50px;
+        background: #ff0000;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 24px;
+        cursor: pointer;
+        z-index: 1000;
+        opacity: 0.8;
+        transition: all 0.3s ease;
+        box-shadow: 0 5px 15px rgba(255, 0, 0, 0.3);
+      }
+
+      .scroll-indicator:hover {
+        opacity: 1;
+        transform: scale(1.1);
+      }
+    </style>
+  </head>
+  <body>
+    <!-- GALLERY SECTION - FIXED -->
+    <section class="gallery-section" id="gallery">
+      <div class="gallery-sticky-container">
+        <!-- Shadow Overlay -->
+        <div class="gallery-shadow"></div>
+
+        <!-- Header -->
+        <div class="gallery-header">
+          <h2 class="gallery-title">
+            Get inspired by our<br />1000+ project images
+          </h2>
+          <a href="#" class="explore-btn">
+            <span>Explore Gallery</span>
+            <span class="btn-icon">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"
+                />
+              </svg>
+            </span>
+          </a>
+        </div>
+
+        <!-- Image Columns -->
+        <div class="columns-container" id="columnsWrapper">
+          <!-- Column 1 -->
+          <div class="image-column column-1">
+            <div class="image-item">
+              <img
+                src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80"
+                alt="Mountain View"
+              />
+            </div>
+            <div class="image-item">
+              <img
+                src="https://images.unsplash.com/photo-1519681393784-d120267933ba?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80"
+                alt="Northern Lights"
+              />
+            </div>
+            <div class="image-item">
+              <img
+                src="https://images.unsplash.com/photo-1518837695005-2083093ee35b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80"
+                alt="Beach"
+              />
+            </div>
+            <div class="image-item">
+              <img
+                src="https://images.unsplash.com/photo-1519996529931-28324d5a630e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80"
+                alt="Desert"
+              />
+            </div>
+            <div class="image-item">
+              <img
+                src="https://images.unsplash.com/photo-1518709268805-4e9042af2176?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80"
+                alt="Cityscape"
+              />
+            </div>
+          </div>
+
+          <!-- Column 2 -->
+          <div class="image-column column-2">
+            <div class="image-item">
+              <img
+                src="https://images.unsplash.com/photo-1465146344425-f00d5f5c8f07?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80"
+                alt="Forest"
+              />
+            </div>
+            <div class="image-item">
+              <img
+                src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80"
+                alt="Mist"
+              />
+            </div>
+            <div class="image-item">
+              <img
+                src="https://images.unsplash.com/photo-1501854140801-50d01698950b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80"
+                alt="Autumn"
+              />
+            </div>
+            <div class="image-item">
+              <img
+                src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?ixlib=rb-4.0.3&auto=format&fit=crop&w-1350&q=80"
+                alt="Lake"
+              />
+            </div>
+            <div class="image-item">
+              <img
+                src="https://images.unsplash.com/photo-1439066615861-d1af74d74000?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80"
+                alt="Road"
+              />
+            </div>
+          </div>
+
+          <!-- Column 3 -->
+          <div class="image-column column-3">
+            <div class="image-item">
+              <img
+                src="https://images.unsplash.com/photo-1475924156734-496f6cac6ec1?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80"
+                alt="Sunset"
+              />
+            </div>
+            <div class="image-item">
+              <img
+                src="https://images.unsplash.com/photo-1502082553048-f009c37129b9?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80"
+                alt="Waterfall"
+              />
+            </div>
+            <div class="image-item">
+              <img
+                src="https://images.unsplash.com/photo-1493246507139-91e8fad9978e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80"
+                alt="Mountains"
+              />
+            </div>
+            <div class="image-item">
+              <img
+                src="https://images.unsplash.com/photo-1519904981063-b0cf448d479e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80"
+                alt="Ocean"
+              />
+            </div>
+            <div class="image-item">
+              <img
+                src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80"
+                alt="Mountain"
+              />
+            </div>
+          </div>
+
+          <!-- Column 4 -->
+          <div class="image-column column-4">
+            <div class="image-item">
+              <img
+                src="https://images.unsplash.com/photo-1505142468610-359e7d316be0?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80"
+                alt="Landscape"
+              />
+            </div>
+            <div class="image-item">
+              <img
+                src="https://images.unsplash.com/photo-1468276311594-df7cb65d8df6?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80"
+                alt="Night Sky"
+              />
+            </div>
+            <div class="image-item">
+              <img
+                src="https://images.unsplash.com/photo-1439066615861-d1af74d74000?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80"
+                alt="Road"
+              />
+            </div>
+            <div class="image-item">
+              <img
+                src="https://images.unsplash.com/photo-1501854140801-50d01698950b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80"
+                alt="Autumn"
+              />
+            </div>
+            <div class="image-item">
+              <img
+                src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80"
+                alt="Lake"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER SECTION -->
+    <section class="footer-section">
+      <div>
+        <h2>Gallery Footer</h2>
+        <p>Thank you for visiting our gallery</p>
+      </div>
+    </section>
+
+    <!-- Scroll Indicator -->
+    <div
+      class="scroll-indicator"
+      onclick="window.scrollTo({ top: 0, behavior: 'smooth' })"
+    >
+      ↑
+    </div>
+
+    <script>
+      // Gallery Smooth Scroll Script - FIXED
+      document.addEventListener("DOMContentLoaded", function () {
+        const gallerySection = document.querySelector(".gallery-section");
+        const columns = document.querySelectorAll(".image-column");
+        const columnsWrapper = document.getElementById("columnsWrapper");
+
+        if (!gallerySection || columns.length === 0) {
+          console.log("Gallery elements not found");
+          return;
+        }
+
+        console.log("Gallery script loaded");
+
+        // Set loading state for images
+        const imageItems = document.querySelectorAll(".image-item");
+        imageItems.forEach((item) => {
+          item.classList.add("loading");
+
+          const img = item.querySelector("img");
+          if (img) {
+            img.addEventListener("load", function () {
+              item.classList.remove("loading");
+              console.log("Image loaded:", this.src);
+            });
+
+            img.addEventListener("error", function () {
+              item.classList.remove("loading");
+              console.error("Failed to load image:", this.src);
+              // Show placeholder
+              item.style.background =
+                "linear-gradient(45deg, #667eea, #764ba2)";
+              item.innerHTML =
+                '<div style="color: white; display: flex; align-items: center; justify-content: center; height: 100%; font-size: 14px;">Image failed to load</div>';
+            });
+          }
+        });
+
+        // Calculate and set proper heights
+        function setupGalleryHeights() {
+          // Get height of one image item
+          const firstItem = document.querySelector(".image-item");
+          if (!firstItem) return;
+
+          const itemHeight = firstItem.offsetHeight;
+          const gap = 20; // Same as CSS gap
+          const itemsPerColumn = 5;
+
+          // Calculate column height
+          const columnHeight =
+            itemHeight * itemsPerColumn + gap * (itemsPerColumn - 1);
+
+          // Get viewport height
+          const viewportHeight = window.innerHeight;
+
+          // Set gallery section height
+          gallerySection.style.minHeight =
+            viewportHeight + columnHeight * 0.7 + "px";
+
+          // Set columns wrapper height for smooth scrolling
+          if (columnsWrapper) {
+            columnsWrapper.style.height = viewportHeight + columnHeight + "px";
+          }
+
+          console.log("Gallery heights set:", {
+            itemHeight,
+            columnHeight,
+            viewportHeight,
+            sectionHeight: gallerySection.style.minHeight,
+          });
+        }
+
+        // Update columns position on scroll
+        function updateGalleryScroll() {
+          const galleryRect = gallerySection.getBoundingClientRect();
+          const viewportHeight = window.innerHeight;
+
+          // Calculate scroll progress (0 to 1)
+          let progress = 0;
+
+          if (galleryRect.top < 0 && galleryRect.bottom > viewportHeight) {
+            // Gallery is in viewport
+            progress =
+              Math.abs(galleryRect.top) / (galleryRect.height - viewportHeight);
+          } else if (galleryRect.top >= 0) {
+            // Gallery not yet reached
+            progress = 0;
+          } else {
+            // Gallery passed
+            progress = 1;
+          }
+
+          // Smooth the progress
+          progress = Math.max(0, Math.min(1, progress));
+
+          // Apply easing for smoother motion
+          const easedProgress = easeInOutCubic(progress);
+
+          // Update each column
+          columns.forEach((column, index) => {
+            // Get column items
+            const items = column.querySelectorAll(".image-item");
+            if (items.length === 0) return;
+
+            // Calculate total column height
+            const firstItem = items[0];
+            const itemHeight = firstItem.offsetHeight;
+            const gap = 20;
+            const columnHeight =
+              itemHeight * items.length + gap * (items.length - 1);
+
+            // Calculate how much to move
+            const maxScroll = columnHeight - viewportHeight;
+
+            // Different speeds for parallax effect
+            const speeds = [0.8, 0.6, 0.9, 0.7];
+            const speed = speeds[index] || 0.75;
+
+            const translateY = -easedProgress * maxScroll * speed;
+
+            // Apply the transformation
+            column.style.transform = `translateY(${translateY}px)`;
+            column.style.transition =
+              "transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94)";
+          });
+        }
+
+        // Easing function
+        function easeInOutCubic(t) {
+          return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+        }
+
+        // Throttle function for performance
+        function throttle(func, limit) {
+          let inThrottle;
+          return function () {
+            const args = arguments;
+            const context = this;
+            if (!inThrottle) {
+              func.apply(context, args);
+              inThrottle = true;
+              setTimeout(() => (inThrottle = false), limit);
+            }
+          };
+        }
+
+        // Initialize gallery
+        setupGalleryHeights();
+        updateGalleryScroll();
+
+        // Create throttled version of update function
+        const throttledUpdate = throttle(updateGalleryScroll, 16); // ~60fps
+
+        // Add event listeners
+        window.addEventListener("scroll", throttledUpdate);
+        window.addEventListener("resize", function () {
+          setupGalleryHeights();
+          updateGalleryScroll();
+        });
+
+        // Button click handler
+        const exploreBtn = document.querySelector(".explore-btn");
+        if (exploreBtn) {
+          exploreBtn.addEventListener("click", function (e) {
+            e.preventDefault();
+            alert("Explore Gallery button clicked!");
+          });
+        }
+
+        // Scroll indicator visibility
+        const scrollIndicator = document.querySelector(".scroll-indicator");
+        window.addEventListener("scroll", function () {
+          if (window.scrollY > 1000) {
+            scrollIndicator.style.display = "flex";
+          } else {
+            scrollIndicator.style.display = "none";
+          }
+        });
+
+        console.log("Gallery initialization complete");
+      });
+
+      // If still images don't load, try with these backup images
+      function loadBackupImages() {
+        const backupImages = [
+          "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+          "https://images.unsplash.com/photo-1519681393784-d120267933ba?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+          "https://images.unsplash.com/photo-1518837695005-2083093ee35b?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+          "https://images.unsplash.com/photo-1519996529931-28324d5a630e?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+          "https://images.unsplash.com/photo-1518709268805-4e9042af2176?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+        ];
+
+        const images = document.querySelectorAll(".image-item img");
+        images.forEach((img, index) => {
+          const originalSrc = img.src;
+          img.onerror = function () {
+            console.log("Original image failed, loading backup:", originalSrc);
+            this.src = backupImages[index % backupImages.length];
+          };
+        });
+      }
+
+      // Load backup images if needed
+      window.addEventListener("load", loadBackupImages);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,3380 @@
+<!-- 1st day -->
+
+<!-- Variables মানে value store করা। -->
+<!-- let name = "Rajat";
+console.log(name); -->
+
+<!-- const (value change হবে না) -->
+
+<!-- const country = "India";
+ console.log(country); -->
+
+<!-- 👉 let change হয়
+👉 const change হয় না -->
+
+<!-- let score = 10;
+score = 20;
+
+console.log(score); -->
+
+<!-- 2nd day -->
+
+<!-- JavaScript Data Types (ALL – Complete Guide) -->
+
+<!-- 1️⃣ Primitive Data Types
+2️⃣ Non-Primitive (Reference) Data Types -->
+
+<!-- Primitive Data Types *** -->
+
+<!-- 1. String (Text) -->
+
+<!-- let name = "Rajat";
+let city = 'Kolkata';
+
+console.log(name);
+console.log(typeof name); // string -->
+
+<!-- 2. Number -->
+
+<!-- let age = 25;
+let price = 99.99;
+
+console.log(age);
+console.log(typeof age); // number -->
+
+<!-- 3. Boolean -->
+
+<!-- let isLoggedIn = true;
+let isAdmin = false;
+
+console.log(isLoggedIn);
+console.log(typeof isLoggedIn); // boolean -->
+
+<!-- 4. Undefined -->
+<!-- Variable declare করা হয়েছে, কিন্তু value দেওয়া হয়নি -->
+
+<!-- let x; console.log(x); 
+ // undefined console.log(typeof x); // undefined -->
+
+<!-- 5. Null -->
+<!-- Intentional empty value (নিজে দিয়ে বলছো “এখন কিছু নাই”) -->
+
+<!-- let user = null;
+
+console.log(user);        // null
+console.log(typeof user); // object 😬 (JS bug) -->
+
+<!-- *** -->
+
+<!-- undefined → JS দেয়
+  null → developer দেয় -->
+
+<!-- 6. BigInt -->
+<!-- খুব বড় number এর জন্য -->
+<!--  
+ let big = 12345678901234567890n;
+
+console.log(big);
+console.log(typeof big); // bigint -->
+
+<!-- 7. Symbol -->
+<!-- Unique value (advanced use) -->
+
+<!-- let id1 = Symbol("id");
+let id2 = Symbol("id");
+
+console.log(id1 === id2); // false -->
+
+<!-- 2️⃣ Non-Primitive (Reference) Data Types -->
+
+<!-- 1. Object -->
+<!-- Key : Value pair -->
+
+<!-- let user = {
+  name: "Rajat",
+  age: 25,
+  isDev: true
+};
+
+console.log(user);
+console.log(typeof user); // object -->
+
+<!-- console.log(user.name);
+console.log(user["age"]); -->
+
+<!-- 2. Array -->
+<!-- List of values -->
+
+<!-- let colors = ["red", "green", "blue"];
+ console.log(colors);
+  console.log(typeof
+colors); // object -->
+
+<!-- 3. Function -->
+<!-- Reusable code block -->
+
+<!-- function greet() { console.log("Hello!"); } greet(); console.log(typeof greet);
+// function -->
+
+<!-- 📌 Summary Table (Very Important)
+Data Type	Example
+String	"Hello"
+Number	25
+Boolean	true
+Undefined	let x;
+Null	let x = null;
+BigInt	123n
+Symbol	Symbol("id")
+Object	{ name: "A" }
+Array	[1, 2, 3]
+Function	function(){} -->
+
+<!-- 🧠 Important Interview Facts -->
+<!-- 
+  ✔️ typeof null → "object" (JS bug)    
+  ✔️ Array is technically object   
+ ✔️ Primitive → value copy 
+ ✔️ Object/Array → reference copy 
+ -->
+
+<!-- practice -->
+
+<!-- let a = "Hello"; let b = 10; let c = true; let d; let e = null; let f = [1, 2,
+3]; let g = { name: "Rajat" }; console.log(typeof a); console.log(typeof b);
+console.log(typeof c); console.log(typeof d); console.log(typeof e);
+console.log(typeof f); console.log(typeof g); -->
+
+<!-- JavaScript Operators – FULL GUIDE -->
+
+<!-- 1. Assignment Operator (=) -->
+<!-- value assign করার জন্য -->
+
+<!-- let x = 10;
+let name = "Rajat"; -->
+
+<!-- = মানে compare না, assign -->
+
+<!-- 2️⃣ Arithmetic Operators (Math)
+Operator	কাজ	Example
++	যোগ	5 + 2 = 7
+-	বিয়োগ	5 - 2 = 3
+*	গুণ	5 * 2 = 10
+/	ভাগ	5 / 2 = 2.5
+%	remainder	5 % 2 = 1 -->
+
+<!-- let a = 10; let b = 3; console.log(a + b); console.log(a % b); -->
+
+<!-- % খুব কাজে লাগে:
+
+even / odd check -->
+
+<!-- console.log(10 % 2 = = = 0); // true -->
+
+<!-- 3️⃣ String Operators (+)
+
+👉 String join করার জন্য
+
+let first = "Hello";
+let second = "World";
+
+console.log(first + " " + second);
+
+
+⚠️ String থাকলে + মানে join
+
+console.log("10" + 5); // "105" -->
+
+<!-- 🔹 4️⃣ Comparison Operators (true / false দেয়)
+Operator	মানে
+>	বড়
+<	ছোট
+>=	বড় বা সমান
+<=	ছোট বা সমান
+= =	value check
+= = =	value + type check
+! =	not equal
+! = =	value + type not equal
+console.log(5 = = "5");   // true ❌
+console.log(5 = = = "5"); // false ✅
+
+
+🔑 Always use = = = -->
+
+<!-- 5️⃣ Logical Operators (Multiple condition)
+Operator	মানে
+&&	AND
+`	
+!	NOT
+AND (&&)
+
+সব true হলে true
+
+console.log(5 > 3 && 10 > 5); // true
+OR (||)
+
+একটা true হলেই true
+
+console.log(5 > 3 || 10 < 5); // true
+
+NOT (!)
+
+reverse করে
+
+console.log(!true); // false
+ -->
+
+<!-- 6️⃣ Increment / Decrement
+let x = 5;
+
+x++; // x = x + 1
+x--; // x = x - 1
+
+console.log(x); -->
+
+<!-- 7️⃣ Compound Assignment
+let x = 10;
+
+x += 5; // x = x + 5
+x -= 2; // x = x - 2
+x *= 2; // x = x * 2 -->
+
+<!-- 8️⃣ Ternary Operator (Short if/else)
+let age = 18;
+
+let result = age >= 18 ? "Adult" : "Minor";
+console.log(result);
+
+
+Same as:
+
+if (age >= 18) {
+  console.log("Adult");
+} else {
+  console.log("Minor");
+} -->
+
+<!-- 9️⃣ Type Conversion Operators
+String → Number
+Number("10"); // 10
+
+Number → String
+String(10); // "10"
+
+Boolean conversion
+Boolean(0);   // false
+Boolean(1);   // true -->
+
+<!-- PRACTICE TASK (IMPORTANT)
+
+Console এ run করো 👇
+
+Task 1
+let a = 12;
+let b = 5;
+
+console.log(a + b);
+console.log(a % b);
+console.log(a > b);
+
+Task 2
+let isLoggedIn = true;
+let isAdmin = false;
+
+console.log(isLoggedIn && isAdmin);
+console.log(isLoggedIn || isAdmin);
+
+Task 3 (Think)
+
+Guess then run:
+
+console.log("5" + 5);
+console.log("5" - 2);
+ -->
+
+<!-- DAY 3: if / else – একদম clear করে
+1️⃣ if কী?
+
+👉 যদি condition true হয়, তাহলে code চলবে।
+
+let age = 20;
+
+if (age >= 18) {
+  console.log("You are adult");
+}
+
+
+🔹 Condition সবসময় true / false দেয়।
+
+2️⃣ if – else
+
+👉 condition true হলে if
+👉 না হলে else
+
+let age = 16;
+
+if (age >= 18) {
+  console.log("Adult");
+} else {
+  console.log("Minor");
+}
+
+3️⃣ Multiple Conditions (else if)
+let marks = 75;
+
+if (marks >= 90) {
+  console.log("Grade A+");
+} else if (marks >= 75) {
+  console.log("Grade A");
+} else if (marks >= 60) {
+  console.log("Grade B");
+} else {
+  console.log("Fail");
+}
+
+
+📌 Order খুব important ⚠️
+উপরের condition আগে check হয়।
+
+4️⃣ Comparison + Logical Operators use করে
+let age = 22;
+let hasID = true;
+
+if (age >= 18 && hasID === true) {
+  console.log("Entry allowed");
+} else {
+  console.log("Entry denied");
+}
+
+5️⃣ Common Mistakes ❌
+❌ Single = ব্যবহার করা
+if (age = 18) { } // ভুল ❌
+
+✅ Correct
+if (age === 18) { }
+
+6️⃣ Boolean direct use (Pro Tip 🔥)
+let isLoggedIn = true;
+
+if (isLoggedIn) {
+  console.log("Welcome back!");
+}
+
+
+No need:
+
+if (isLoggedIn === true)
+
+7️⃣ Nested if (if এর ভিতরে if)
+let user = "admin";
+let isLoggedIn = true;
+
+if (isLoggedIn) {
+  if (user === "admin") {
+    console.log("Admin panel");
+  } else {
+    console.log("User dashboard");
+  }
+}
+
+8️⃣ Real Website Example (Form Validation)
+let username = "Rajat";
+let password = "12345";
+
+if (username === "" || password === "") {
+  console.log("Fields required");
+} else if (password.length < 6) {
+  console.log("Password too short");
+} else {
+  console.log("Login success");
+}
+
+9️⃣ if vs Ternary
+
+Short condition হলে:
+
+let age = 18;
+
+let msg = age >= 18 ? "Adult" : "Minor";
+console.log(msg);
+
+📝 PRACTICE TASK (Must Do)
+Task 1
+let number = 7;
+
+if (number % 2 === 0) {
+  console.log("Even");
+} else {
+  console.log("Odd");
+}
+
+Task 2
+let marks = 40;
+
+if (marks >= 50) {
+  console.log("Pass");
+} else {
+  console.log("Fail");
+}
+
+Task 3 (Thinking)
+let age = 25;
+let country = "India";
+
+if (age >= 18 && country === "India") {
+  console.log("Eligible");
+} else {
+  console.log("Not eligible");
+}
+
+🎯 Day 3 Goal
+
+শেষে তুমি পারবে:
+✔️ Decision logic
+✔️ Form validation condition
+✔️ Real-world if/else
+✔️ Avoid common mistakes -->
+
+<!-- DAY 4: Loops – From ZERO to Clear
+1️⃣ Loop কী?
+
+👉 একই কাজ বারবার করা = loop
+
+Example:
+১০ বার console print করা
+
+console.log("Hello");
+console.log("Hello");
+...
+
+
+❌ এইটা ভালো না
+
+2️⃣ for Loop (Most Important 🔥)
+Structure
+for (start; condition; increment) {
+  // code
+}
+
+Example
+for (let i = 1; i <= 5; i++) {
+  console.log("Hello", i);
+}
+
+
+Output:
+
+Hello 1
+Hello 2
+Hello 3
+Hello 4
+Hello 5
+
+
+🔑 i++ = i = i + 1
+
+3️⃣ Loop with Numbers
+for (let i = 1; i <= 10; i++) {
+  console.log(i);
+}
+
+4️⃣ Even / Odd using Loop + Operator
+for (let i = 1; i <= 10; i++) {
+  if (i % 2 === 0) {
+    console.log(i, "Even");
+  } else {
+    console.log(i, "Odd");
+  }
+}
+
+5️⃣ while Loop
+
+👉 condition true থাকা পর্যন্ত চলবে
+
+let i = 1;
+
+while (i <= 5) {
+  console.log("While loop", i);
+  i++;
+}
+
+6️⃣ do...while Loop
+
+👉 একবার অবশ্যই run হবে
+
+let i = 5;
+
+do {
+  console.log(i);
+  i++;
+} while (i < 5);
+
+7️⃣ break (Loop থামানো)
+for (let i = 1; i <= 10; i++) {
+  if (i === 5) {
+    break;
+  }
+  console.log(i);
+}
+
+
+Output:
+
+1 2 3 4
+
+8️⃣ continue (Skip)
+for (let i = 1; i <= 5; i++) {
+  if (i === 3) {
+    continue;
+  }
+  console.log(i);
+}
+
+
+Output:
+
+1 2 4 5
+
+9️⃣ Real Website Example
+
+Imagine:
+Instagram profile list print করা
+
+let profiles = ["A", "B", "C", "D"];
+
+for (let i = 0; i < profiles.length; i++) {
+  console.log(profiles[i]);
+}
+
+📝 PRACTICE TASK (Must Do)
+Task 1
+for (let i = 1; i <= 10; i++) {
+  console.log(i);
+}
+
+Task 2
+for (let i = 1; i <= 20; i++) {
+  if (i % 2 === 0) {
+    console.log(i);
+  }
+}
+
+Task 3 (Thinking)
+let i = 10;
+
+while (i >= 1) {
+  console.log(i);
+  i--;
+}
+
+❌ Common Beginner Mistakes
+
+❌ Infinite loop (i++ ভুলে যাওয়া)
+❌ Condition ভুল (i < = typo)
+❌ Array length ভুল logic
+
+🎯 Day 4 Goal
+
+শেষে তুমি পারবে:
+✔️ for / while / do-while
+✔️ Loop + condition
+✔️ Real data iterate -->
+
+<!-- DAY 5: Functions – একদম basic থেকে clear
+1️⃣ Function কী?
+
+👉 একটা কাজ একবার লিখে বারবার ব্যবহার করা = function
+
+❌ Without function:
+
+console.log("Hello");
+console.log("Hello");
+console.log("Hello");
+
+
+✅ With function:
+
+function sayHello() {
+  console.log("Hello");
+}
+
+sayHello();
+sayHello();
+
+2️⃣ Function Structure
+function functionName() {
+  // code
+}
+
+
+function → keyword
+
+functionName → নাম
+
+{} → কাজ
+
+3️⃣ Function Call (খুব important)
+
+Function শুধু বানালে হবে না, call করতে হবে
+
+sayHello(); // call
+
+4️⃣ Function with Parameter (Input নেওয়া)
+function greet(name) {
+  console.log("Hello " + name);
+}
+
+greet("Rajat");
+greet("Amit");
+
+
+👉 name = parameter
+👉 "Rajat" = argument
+
+5️⃣ Multiple Parameters
+function add(a, b) {
+  console.log(a + b);
+}
+
+add(5, 3);
+add(10, 20);
+
+6️⃣ Return (Value ফেরত দেওয়া)
+function multiply(a, b) {
+  return a * b;
+}
+
+let result = multiply(4, 5);
+console.log(result);
+
+
+🔑 return মানে:
+
+function শেষ
+
+value বাইরে পাঠায়
+
+7️⃣ Real Example: Even / Odd Function
+function isEven(number) {
+  if (number % 2 === 0) {
+    return "Even";
+  } else {
+    return "Odd";
+  }
+}
+
+console.log(isEven(10));
+console.log(isEven(7));
+
+8️⃣ Function + Loop
+function printEven(limit) {
+  for (let i = 1; i <= limit; i++) {
+    if (i % 2 === 0) {
+      console.log(i);
+    }
+  }
+}
+
+printEven(10);
+
+9️⃣ Arrow Function (Modern JS – intro)
+const add = (a, b) => {
+  return a + b;
+};
+
+console.log(add(2, 3));
+
+
+Short version:
+
+const add = (a, b) => a + b;
+
+❌ Common Beginner Mistakes
+
+❌ Function call না করা
+❌ return আর console.log confuse করা
+❌ Parameter vs argument mix করা
+
+📝 PRACTICE TASK (Must Do)
+Task 1
+function sayName(name) {
+  console.log("My name is " + name);
+}
+
+sayName("Rajat");
+
+Task 2
+function square(num) {
+  return num * num;
+}
+
+console.log(square(5));
+
+Task 3 (Thinking)
+function checkAge(age) {
+  if (age >= 18) {
+    return "Adult";
+  } else {
+    return "Minor";
+  }
+}
+
+console.log(checkAge(20));
+console.log(checkAge(15));
+
+🎯 Day 5 Goal
+
+শেষে তুমি জানবে:
+✔️ Function create
+✔️ Parameter & return
+✔️ Logic reuse
+✔️ Clean code habit -->
+
+<!-- DAY 6: Arrays – Beginner to Clear
+1️⃣ Array কী?
+
+👉 একটা variable-এর ভিতরে অনেকগুলো value রাখা = Array
+
+❌ Without array:
+
+let user1 = "A";
+let user2 = "B";
+let user3 = "C";
+
+
+✅ With array:
+
+let users = ["A", "B", "C"];
+
+2️⃣ Array Structure
+let arr = [value1, value2, value3];
+
+
+Index (position) 0 থেকে শুরু হয়
+
+let colors = ["red", "green", "blue"];
+
+console.log(colors[0]); // red
+console.log(colors[1]); // green
+console.log(colors[2]); // blue
+
+3️⃣ Array Length
+console.log(colors.length); // 3
+
+4️⃣ Change Array Value
+colors[1] = "yellow";
+console.log(colors);
+
+5️⃣ Loop Through Array
+let fruits = ["apple", "banana", "mango"];
+
+for (let i = 0; i < fruits.length; i++) {
+  console.log(fruits[i]);
+}
+
+6️⃣ Common Array Methods (Very Important 🔥)
+➕ push (add last)
+fruits.push("orange");
+
+➖ pop (remove last)
+fruits.pop();
+
+➕ unshift (add first)
+fruits.unshift("grape");
+
+➖ shift (remove first)
+fruits.shift();
+
+7️⃣ Check if Array
+Array.isArray(fruits); // true
+
+8️⃣ Real Website Example (Instagram Profiles)
+let profiles = ["Rajat", "Amit", "Neha", "Suman"];
+
+profiles.forEach(function(name) {
+  console.log("Profile:", name);
+});
+
+9️⃣ Array + Condition
+let numbers = [1, 2, 3, 4, 5, 6];
+
+for (let i = 0; i < numbers.length; i++) {
+  if (numbers[i] % 2 === 0) {
+    console.log(numbers[i]);
+  }
+}
+
+❌ Common Beginner Mistakes
+
+❌ Index out of range
+❌ Forget length
+❌ Using string method on array
+
+📝 PRACTICE TASK (Must Do)
+Task 1
+let cities = ["Kolkata", "Delhi", "Mumbai"];
+
+console.log(cities[0]);
+console.log(cities.length);
+
+Task 2
+let nums = [10, 20, 30];
+
+nums.push(40);
+nums.pop();
+
+console.log(nums);
+
+Task 3 (Thinking)
+let scores = [45, 60, 30, 80];
+
+for (let i = 0; i < scores.length; i++) {
+  if (scores[i] >= 50) {
+    console.log(scores[i]);
+  }
+}
+
+🎯 Day 6 Goal
+
+শেষে তুমি পারবে:
+✔️ Array create
+✔️ Access & update
+✔️ Loop + array
+✔️ Basic array methods -->
+
+<!-- DAY 7: Objects – Beginner to Clear
+1️⃣ Object কী?
+
+👉 একটা variable-এর ভিতরে structured data রাখা = Object
+
+Example (Real life user):
+
+let user = {
+  name: "Rajat",
+  age: 25,
+  country: "India",
+  isDeveloper: true
+};
+
+
+👉 এখানে:
+
+name, age, country = key
+
+"Rajat", 25, "India" = value
+
+2️⃣ Object Access (২টা way)
+Dot notation (Most used)
+console.log(user.name);
+console.log(user.age);
+
+Bracket notation
+console.log(user["country"]);
+
+3️⃣ Change Object Value
+user.age = 26;
+user.country = "India";
+
+console.log(user);
+
+4️⃣ Add New Property
+user.email = "rajat@gmail.com";
+
+5️⃣ Delete Property
+delete user.isDeveloper;
+
+6️⃣ Object with Function (Method)
+let user = {
+  name: "Rajat",
+  greet: function () {
+    console.log("Hello " + this.name);
+  }
+};
+
+user.greet();
+
+
+👉 this মানে → current object
+
+7️⃣ Object inside Array (Very Important 🔥)
+
+Real website data এমনই হয়।
+
+let users = [
+  { name: "Rajat", age: 25 },
+  { name: "Amit", age: 30 },
+  { name: "Neha", age: 22 }
+];
+
+for (let i = 0; i < users.length; i++) {
+  console.log(users[i].name, users[i].age);
+}
+
+8️⃣ Check Property Exists
+console.log("name" in user); // true
+
+9️⃣ Real Example (Form Data)
+let formData = {
+  username: "rajat123",
+  password: "12345",
+  isValid: true
+};
+
+if (formData.isValid) {
+  console.log("Form submitted");
+}
+
+❌ Common Beginner Mistakes
+
+❌ user[name] (variable না থাকলে error)
+❌ this না বোঝা
+❌ Object vs Array confuse করা
+
+📝 PRACTICE TASK (Must Do)
+Task 1
+let product = {
+  name: "Mobile",
+  price: 15000,
+  available: true
+};
+
+console.log(product.name);
+console.log(product.price);
+
+Task 2
+product.price = 14000;
+product.brand = "Samsung";
+
+console.log(product);
+
+Task 3 (Thinking)
+let students = [
+  { name: "A", marks: 80 },
+  { name: "B", marks: 45 },
+  { name: "C", marks: 60 }
+];
+
+for (let i = 0; i < students.length; i++) {
+  if (students[i].marks >= 50) {
+    console.log(students[i].name);
+  }
+}
+
+🎯 Day 7 Goal
+
+শেষে তুমি পারবে:
+✔️ Object create
+✔️ Access & update
+✔️ Object + array
+✔️ Real data structure -->
+
+<!-- DAY 8: DOM – একদম basic থেকে clear
+1️⃣ DOM মানে কী?
+
+👉 DOM (Document Object Model)
+মানে → HTML কে JavaScript দিয়ে control করা
+
+HTML:
+
+<h1 id="title">Hello</h1>
+
+
+JS দিয়ে:
+
+text change
+
+color change
+
+hide/show
+
+click action
+
+2️⃣ HTML Element Select করা (সবচেয়ে important 🔥)
+✅ By ID
+document.getElementById("title");
+
+✅ By class (1st element)
+document.querySelector(".box");
+
+✅ By tag
+document.querySelector("p");
+
+✅ Multiple elements
+document.querySelectorAll(".item");
+
+3️⃣ Text Change করা
+
+HTML:
+
+<h1 id="title">Hello</h1>
+
+
+JS:
+
+let title = document.getElementById("title");
+title.innerText = "Welcome Rajat";
+
+4️⃣ HTML change করা
+title.innerHTML = "<span>New Title</span>";
+
+
+⚠️ innerText safer
+⚠️ innerHTML powerful but careful
+
+5️⃣ Style change করা
+title.style.color = "red";
+title.style.fontSize = "40px";
+
+6️⃣ Class add / remove (BEST PRACTICE)
+
+HTML:
+
+<h1 id="title" class="heading">Hello</h1>
+
+
+JS:
+
+title.classList.add("active");
+title.classList.remove("heading");
+title.classList.toggle("active");
+
+7️⃣ Button Click Event (Very Important 🔥)
+
+HTML:
+
+<button id="btn">Click me</button>
+
+
+JS:
+
+let btn = document.getElementById("btn");
+
+btn.addEventListener("click", function () {
+  alert("Button clicked!");
+});
+
+8️⃣ Real Example: Show / Hide
+
+HTML:
+
+<p id="text">This is text</p>
+<button id="toggleBtn">Toggle</button>
+
+
+JS:
+
+let text = document.getElementById("text");
+let toggleBtn = document.getElementById("toggleBtn");
+
+toggleBtn.addEventListener("click", function () {
+  text.classList.toggle("hide");
+});
+
+
+CSS:
+
+.hide {
+  display: none;
+}
+
+9️⃣ Input Value Get করা
+
+HTML:
+
+<input type="text" id="name">
+<button id="submit">Submit</button>
+
+
+JS:
+
+document.getElementById("submit").addEventListener("click", function () {
+  let value = document.getElementById("name").value;
+  console.log(value);
+});
+
+❌ Common Beginner Mistakes
+
+❌ JS file HTML-এর আগে load করা
+❌ ID/class mismatch
+❌ EventListener ভুল element এ দেওয়া
+
+
+
+শেষে তুমি পারবে:
+✔️ HTML select করা
+✔️ Text & style change
+✔️ Button click handle
+✔️ Input value read
+
+-->
+
+<h1 id="title">Hello</h1>
+<h2 id="age">Hello</h2>
+<script>
+  let title = document.getElementById("title");
+  title.innerText = "Welcome Rajat";
+  title.innerHTML = "<span>New Title</span>";
+  title.style.color = "red";
+  title.style.fontSize = "40px";
+
+  let age = document.getElementById("age");
+  age.innerText = "25";
+</script>
+
+<!-- ⚠️ innerText safer
+⚠️ innerHTML powerful but careful -->
+
+<h1 id="title1" class="heading">Hello</h1>
+<script>
+  let title1 = document.getElementById("title1");
+  title1.classList.add("active");
+  title1.classList.remove("heading");
+  title1.classList.toggle("active");
+</script>
+
+<button id="btn">Click me</button>
+
+<script>
+  let btn1 = document.getElementById("btn");
+
+  btn1.addEventListener("click", function () {
+    alert("Button clicked!");
+  });
+</script>
+
+<p id="text">This is text</p>
+<button id="toggleBtn">Toggle</button>
+
+<script>
+  let text = document.getElementById("text");
+  let toggleBtn = document.getElementById("toggleBtn");
+
+  toggleBtn.addEventListener("click", function () {
+    text.classList.toggle("hide");
+  });
+</script>
+
+<style>
+  .hide {
+    display: none;
+  }
+</style>
+
+<input type="text" id="name" />
+<button id="submit">Submit</button>
+
+<script>
+  document.getElementById("submit").addEventListener("click", function () {
+    let value = document.getElementById("name").value;
+    console.log(value);
+  });
+</script>
+
+<h2 id="heading">Hello</h2>
+<button id="change">Change</button>
+<script>
+  document.getElementById("change").addEventListener("click", function () {
+    document.getElementById("heading").innerText = "Changed!";
+    document.getElementById("heading").classList.toggle("red");
+    console.log(document.getElementById("name").value);
+  });
+</script>
+
+<br />
+<br />
+
+<!-- DOM Manipulation – DEEP & CLEAR GUIDE আমি এটাকে 6 ভাগে ভাগ করছি ⬇️ একেকটা ভালো
+করে পড়ো, মাথায় বসে যাবে। 1️⃣ DOM আসলে কী? (Concept Clear) HTML page load হলে
+browser যা করে 👇 HTML → Tree structure বানায় → এটাকেই DOM বলে Example HTML: -->
+
+<!-- DOM tree: document └─ body ├─ h1 └─ p 👉 JavaScript দিয়ে আমরা এই tree-এর node
+গুলো ধরেই কাজ করি -->
+
+<!-- 2️⃣ Element Select করার সব Way (VERY IMPORTANT)
+🔹 getElementById (Fastest)
+let title = document.getElementById("title");
+
+
+✔️ শুধু ID
+✔️ 1টা element
+
+🔹 querySelector (Most Used 🔥)
+document.querySelector("#title");   // id
+document.querySelector(".box");     // class
+document.querySelector("p");        // tag
+
+
+✔️ CSS selector মতো
+✔️ প্রথম element নেয়
+
+🔹 querySelectorAll (Multiple)
+let items = document.querySelectorAll(".item");
+
+
+👉 এটা NodeList দেয় (array-like)
+
+items.forEach(item => {
+  console.log(item);
+}); -->
+
+<!-- 3️⃣ Text vs HTML vs Value (Confusion Clear)
+🔹 innerText
+el.innerText = "Hello";
+
+
+✔️ Safe
+✔️ Text only
+
+🔹 innerHTML
+el.innerHTML = "<b>Hello</b>";
+
+
+✔️ HTML allowed
+⚠️ Careful (XSS issue)
+
+🔹 value (Input field)
+input.value
+
+
+👉 Textbox, textarea, select এর জন্য -->
+
+<!-- 4️⃣ Style Change (Right Way vs Wrong Way)
+❌ Bad practice
+el.style.color = "red";
+el.style.fontSize = "30px";
+
+✅ Best practice (CSS + class)
+
+CSS:
+
+.active {
+  color: red;
+  font-size: 30px;
+}
+
+
+JS:
+
+el.classList.add("active");
+
+classList methods
+el.classList.add("x");
+el.classList.remove("x");
+el.classList.toggle("x");
+el.classList.contains("x"); -->
+
+<!-- 5️⃣ Events – DEEP Understanding 🔥
+Event মানে কী?
+
+👉 User কিছু করলো = event
+
+Event	কখন
+click	click
+input	typing
+change	value change
+submit	form submit
+scroll	page scroll
+mouseover	hover
+addEventListener structure
+element.addEventListener("event", function () {
+ action
+});
+
+Button Click Example
+btn.addEventListener("click", () => {
+  console.log("Clicked");
+});
+
+Input Live Value (Very Important)
+input.addEventListener("input", () => {
+  console.log(input.value);
+}); -->
+
+<!-- 👉 Live typing track করা যায়
+
+6️⃣ Event Object (Advanced but IMPORTANT)
+btn.addEventListener("click", function (event) {
+  console.log(event);
+});
+
+
+Useful things:
+
+event.target   // কোন element
+event.type     // click
+event.preventDefault(); // default stop -->
+
+<!--  -->
+
+<form id="myForm">
+  <input type="text" id="name1" />
+  <button type="submit">Submit</button>
+</form>
+
+<script>
+  let form = document.getElementById("myForm");
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+
+    let name = document.getElementById("name1").value;
+
+    if (name === "") {
+      alert("Name required");
+    } else {
+      console.log("Submitted:", name);
+    }
+  });
+</script>
+
+<!-- 🛠️ JavaScript Debugging – COMPLETE GUIDE
+
+আমি 6টা method দেখাবো (সব developer এগুলাই use করে)
+
+🟢 1️⃣ console.log() – Beginner’s Best Friend
+
+সবচেয়ে সহজ ও powerful tool।
+
+Example
+let age = 20;
+console.log(age);
+
+Logic check
+if (age >= 18) {
+  console.log("Inside if");
+}
+
+
+👉 বুঝবে code কোন line পর্যন্ত যাচ্ছে।
+
+🟢 2️⃣ Browser Console Error পড়া (VERY IMPORTANT)
+Open console
+
+Right click → Inspect → Console
+
+Common Errors
+Error	মানে
+Uncaught SyntaxError	spelling / bracket ভুল
+is not defined	variable নেই
+null	element পাওয়া যায়নি
+Identifier already declared	let/const duplicate
+🟢 3️⃣ Check element exist কিনা (DOM debug)
+let btn = document.getElementById("btn");
+console.log(btn);
+
+
+❌ null হলে:
+
+ID ভুল
+
+JS আগে load হয়েছে
+
+🟢 4️⃣ alert() – Quick test
+alert("JS working");
+
+
+👉 If alert না আসে → JS file load হয়নি
+
+🟢 5️⃣ debugger – REAL debugging 🔥 (PRO)
+Code
+let x = 10;
+debugger;
+x = x + 5;
+console.log(x);
+
+
+👉 Browser নিজে pause হবে
+👉 Variable value inspect করা যাবে
+
+🟢 6️⃣ Chrome DevTools Debugger (BEST)
+Steps
+
+Inspect → Sources
+
+JS file select
+
+Line number এ click (breakpoint)
+
+Button / form action trigger করো
+
+👉 Line by line execute হবে
+
+🧪 Real Example: Form Debugging
+Problem: Form কাজ করছে না
+let form = document.getElementById("myForm");
+console.log(form); // null?
+
+
+If null:
+✔️ ID check
+✔️ script position check
+
+Check submit event
+form.addEventListener("submit", function (e) {
+  debugger;
+  e.preventDefault();
+});
+
+
+👉 Submit চাপলে pause হবে
+
+❌ Common Debug Mistakes
+
+❌ Console ignore করা
+❌ Guess করে code লেখা
+❌ Copy-paste blindly
+
+🔁 Debugging Checklist (MEMORIZE)
+
+✔️ Console open
+✔️ Error read
+✔️ console.log()
+✔️ Element check
+✔️ debugger use -->
+
+<!-- Day 8: JavaScript Functions
+📌 আজ তুমি শিখবে
+
+Function কী
+
+কেন ব্যবহার করি
+
+Parameter & Argument
+
+return
+
+Arrow Function
+
+Practical examples
+
+🔹 1️⃣ Function কী? (Simple ভাষায়)
+
+👉 Function = একগুচ্ছ কোড, যেটা একটা কাজ করে
+একবার লিখে → বারবার ব্যবহার করা যায়।
+
+❌ বারবার লেখা:
+
+console.log("Hello");
+console.log("Hello");
+
+
+✅ Function দিয়ে:
+
+function sayHello() {
+  console.log("Hello");
+}
+
+sayHello();
+sayHello();
+
+🔹 2️⃣ Function Structure
+function functionName() {
+  // code
+}
+
+
+function → keyword
+
+functionName → নিজের দেওয়া নাম
+
+{} → কাজের জায়গা
+
+🔹 3️⃣ Function with Parameters
+
+👉 Parameter মানে input
+
+function add(a, b) {
+  console.log(a + b);
+}
+
+add(10, 20);
+add(5, 3);
+
+
+a, b → parameter
+
+10, 20 → argument
+
+🔹 4️⃣ Function with return (খুব গুরুত্বপূর্ণ)
+
+👉 return মানে ফলাফল বাইরে পাঠানো
+
+function total(price, tax) {
+  return price + tax;
+}
+
+let bill = total(100, 18);
+console.log(bill);
+
+
+📌 return এর পরে function থেমে যায়।
+
+🔹 5️⃣ Real Website Example
+function login(username) {
+  if (username === "") {
+    return "Username required";
+  }
+  return "Welcome " + username;
+}
+
+console.log(login("Rajat"));
+
+🔹 6️⃣ Arrow Function (Modern JavaScript)
+Normal Function:
+function multiply(a, b) {
+  return a * b;
+}
+
+Arrow Function:
+const multiply = (a, b) => {
+  return a * b;
+};
+
+Short version:
+const multiply = (a, b) => a * b;
+
+🔹 7️⃣ Function Expression
+const greet = function () {
+  console.log("Good Morning");
+};
+
+greet();
+
+🔹 8️⃣ Common Mistakes ❌
+
+❌ Function call না করা:
+
+sayHello; // wrong
+
+
+✅ ঠিক:
+
+sayHello();
+
+
+❌ return না বোঝা
+❌ Parameter আর argument গুলিয়ে ফেলা
+
+✅ Day 8 শেষ হলে তুমি পারবে
+
+✔ Function লিখতে
+✔ Input নিয়ে কাজ করতে
+✔ Value return করতে
+✔ Website logic বুঝতে -->
+
+<!--Day 9 Scope in JavaScript (Detailed + Easy)
+🔹 Scope মানে কী? (Real life example)
+
+👉 ধরো, তোমার বাড়ি 🏠
+
+ঘরের ভেতরের জিনিস → বাইরে থেকে নেওয়া যায় না
+
+বাইরের জিনিস → ঘরের ভেতর নেওয়া যায়
+
+👉 ঠিক তেমনই
+Scope = কোন জায়গা থেকে কোন variable ব্যবহার করা যাবে
+
+🔹 JavaScript এ Scope কয় প্রকার?
+
+1️⃣ Global Scope
+2️⃣ Function Scope (Local Scope)
+3️⃣ Block Scope
+4️⃣ Scope Chain (advanced but important)
+
+🟡 1️⃣ Global Scope (পুরো বাড়ি)
+
+👉 Function-এর বাইরে declare করা variable
+
+let user = "Rajat";
+
+function greet() {
+  console.log(user);
+}
+
+greet();      // Rajat
+console.log(user); // Rajat
+
+
+✔ সব জায়গা থেকে access করা যায়
+❌ বেশি ব্যবহার করলে bug হয়
+
+📌 Problem example:
+
+let count = 0;
+
+function add() {
+  count++;
+}
+
+
+👉 বড় project এ dangerous 😵
+
+🟡 2️⃣ Function Scope (Local Scope = ঘরের ভেতর)
+
+👉 Function-এর ভেতরে declare করা variable
+
+function test() {
+  let x = 10;
+  console.log(x);
+}
+
+test();
+console.log(x); // ❌ error
+
+
+📌 x শুধু test() এর ভেতরে কাজ করবে
+
+🟡 3️⃣ Block Scope { } (Room এর ভেতর আলমারি)
+
+👉 { } = block
+let ও const = block scoped
+var = ❌ block scoped না
+
+✅ let / const
+if (true) {
+  let a = 5;
+  const b = 10;
+}
+
+console.log(a); // ❌
+console.log(b); // ❌
+
+❌ var (danger)
+if (true) {
+  var x = 100;
+}
+
+console.log(x); // 100 😱
+
+
+📌 তাই modern JS এ var avoid করো
+
+🟡 4️⃣ Scope Chain (সবচেয়ে important)
+
+👉 JavaScript variable খোঁজে এই order এ:
+
+নিজের scope
+
+Parent scope
+
+Global scope
+
+Example:
+let a = 10;
+
+function one() {
+  let b = 20;
+
+  function two() {
+    let c = 30;
+    console.log(a, b, c);
+  }
+
+  two();
+}
+
+one();
+
+
+📌 Output:
+
+10 20 30
+
+
+👉 two()
+
+c → নিজের
+
+b → parent
+
+a → global
+
+❌ উল্টো সম্ভব না
+
+🟡 5️⃣ Illegal Access (Common Confusion)
+function one() {
+  let x = 10;
+}
+
+function two() {
+  console.log(x); // ❌ error
+}
+
+
+👉 আলাদা function = আলাদা ঘর
+
+🟡 6️⃣ Interview Trick Question 😈
+for (var i = 1; i <= 3; i++) {
+  setTimeout(() => {
+    console.log(i);
+  }, 1000);
+}
+
+
+📌 Output:
+
+4
+4
+4
+
+
+👉 কারণ var global/function scoped
+
+Fix:
+for (let i = 1; i <= 3; i++) {
+  setTimeout(() => {
+    console.log(i);
+  }, 1000);
+}
+
+
+📌 Output:
+
+1
+2
+3
+
+🟢 var vs let vs const (Final Table)
+Feature	var	let	const
+Scope	Function	Block	Block
+Re-declare	✅	❌	❌
+Re-assign	✅	✅	❌
+Hoisting	Confusing	Safe	Safe
+✅ Scope বুঝে গেলে তুমি পারবে:
+
+✔ Bug ধরতে
+✔ Clean code লিখতে
+✔ Interview crack করতে
+✔ React / JS framework সহজে বুঝতে -->
+
+<!-- Block Scope (একদম সহজ করে)
+🔹 Block মানে কী?
+
+👉 { } এই ব্রেসের ভেতর যা থাকে = Block
+
+Examples of block:
+
+if (true) { }
+for () { }
+while () { }
+{ }   // normal block
+
+🔹 Block Scope মানে কী?
+
+👉 Block Scope মানে
+{ } এর ভেতরে বানানো variable বাইরে কাজ করবে না
+
+📌 কিন্তু এটা শুধু let আর const এর জন্য
+
+🔹 Real-life example (সবচেয়ে সহজ)
+
+ধরো 👇
+
+🏠 বাড়ি = Program
+🚪 ঘর = Block { }
+
+ঘরের ভেতরের জিনিস 👉 বাইরে নেওয়া যাবে না
+কিন্তু বাইরের জিনিস 👉 ঘরের ভেতরে আনা যাবে
+
+🔹 let দিয়ে Block Scope
+if (true) {
+  let age = 20;
+  console.log(age); // ✅ 20
+}
+
+console.log(age); // ❌ error
+
+
+👉 কারণ age শুধু ঐ { } ঘরের ভেতরের জিনিস
+
+🔹 const দিয়েও একই
+{
+  const country = "India";
+  console.log(country); // ✅
+}
+
+console.log(country); // ❌
+
+🔹 এবার সবচেয়ে বড় confusion: var 😵
+if (true) {
+  var x = 10;
+}
+
+console.log(x); // 😱 10
+
+
+❗ var block মানে না
+❗ var { } কে ignore করে
+
+তাই বলে—
+
+var = dangerous
+
+🔹 for loop example (এখানেই সবাই আটকে যায়)
+❌ var দিয়ে
+for (var i = 1; i <= 3; i++) {
+  console.log(i);
+}
+
+console.log(i); // 😱 4
+
+✅ let দিয়ে
+for (let i = 1; i <= 3; i++) {
+  console.log(i);
+}
+
+console.log(i); // ❌ error
+
+
+📌 কারণ let i শুধু loop এর block-এর ভেতরেই বেঁচে থাকে
+
+🔹 Normal block (if/else না হলেও)
+{
+  let x = 5;
+  console.log(x); // 5
+}
+
+console.log(x); // ❌
+
+
+👉 JS এ { } থাকলেই block
+
+🔹 Golden Rules (মাথায় গেঁথে নাও 🧠)
+
+✔ { } = Block
+✔ let & const = Block Scoped
+❌ var = Block Scoped না
+✔ Block এর ভেতরের variable → বাইরে পাওয়া যাবে না
+
+🔹 1 লাইনে বুঝে নাও
+
+Block Scope = { } এর ভেতরে বানানো let / const বাইরে কাজ করবে না
+
+🔹 Practice (নিজে try করো)
+if (true) {
+  let a = 10;
+  var b = 20;
+}
+
+console.log(a); // ?
+console.log(b); // ?
+
+
+👉 Answer:
+
+a ❌ error
+
+b ✅ 20 -->
+
+<!-- Day 10: Arrays in JavaScript
+
+👉 (সবচেয়ে বেশি ব্যবহার হওয়া টপিক)
+
+আজ তুমি শিখবে—
+
+Array কী
+
+কেন দরকার
+
+Create / Access / Change
+
+Common methods
+
+Real-life example
+
+🔹 1️⃣ Array কী? (Simple ভাষায়)
+
+👉 Array = এক নামের নিচে অনেক value রাখা
+
+❌ আলাদা আলাদা variable
+let a = 10;
+let b = 20;
+let c = 30;
+
+✅ Array দিয়ে
+let numbers = [10, 20, 30];
+
+
+📌 এক জায়গায় অনেক data = Array
+
+🔹 2️⃣ Array কেন দরকার?
+
+Student list
+
+Product price list
+
+Cart items
+
+API data
+
+👉 Real project এ 70% data array তে থাকে
+
+🔹 3️⃣ Array তৈরি করা
+let fruits = ["Apple", "Banana", "Mango"];
+
+
+👉 Index শুরু হয় 0 থেকে
+
+Index	Value
+0	Apple
+1	Banana
+2	Mango
+🔹 4️⃣ Array থেকে value access করা
+let fruits = ["Apple", "Banana", "Mango"];
+
+console.log(fruits[0]); // Apple
+console.log(fruits[2]); // Mango
+
+🔹 5️⃣ Array value change করা
+let fruits = ["Apple", "Banana", "Mango"];
+
+fruits[1] = "Orange";
+console.log(fruits);
+
+
+📌 Output:
+
+["Apple", "Orange", "Mango"]
+
+🔹 6️⃣ Array length
+let fruits = ["Apple", "Banana", "Mango"];
+
+console.log(fruits.length); // 3
+
+
+👉 Loop চালাতে খুব কাজে লাগে
+
+🔹 7️⃣ Common Array Methods (Must Know)
+➕ push (শেষে add)
+fruits.push("Grapes");
+
+➖ pop (শেষ থেকে remove)
+fruits.pop();
+
+➕ unshift (শুরুতে add)
+fruits.unshift("Pineapple");
+
+➖ shift (শুরু থেকে remove)
+fruits.shift();
+
+🔹 8️⃣ Loop দিয়ে Array পড়া
+let fruits = ["Apple", "Banana", "Mango"];
+
+for (let i = 0; i < fruits.length; i++) {
+  console.log(fruits[i]);
+}
+
+🔹 9️⃣ Real-life Example (Cart)
+let cart = ["Mobile", "Laptop"];
+
+cart.push("Headphone");
+console.log(cart);
+
+cart.pop();
+console.log(cart);
+
+🔹 🔟 Common Mistakes ❌
+
+❌ Wrong index
+
+console.log(fruits[10]); // undefined
+
+
+❌ Index 1 থেকে ভাবা (ভুল)
+👉 JS array index = 0
+
+✅ Day 10 শেষ হলে তুমি পারবে:
+
+✔ Array create করতে
+✔ Data access & update
+✔ push/pop/shift/unshift
+✔ Loop দিয়ে array handle করতে -->
+
+<!-- Array Methods (map, filter, forEach, find)
+
+👉 Real project + interview–এ সবচেয়ে বেশি লাগে
+
+🔹 1️⃣ forEach() – শুধু loop করার জন্য
+
+👉 forEach মানে: array-এর প্রতিটা item নিয়ে কাজ করা
+
+let numbers = [1, 2, 3, 4];
+
+numbers.forEach(function (num) {
+  console.log(num);
+});
+
+
+📌 forEach return করে না
+
+🔹 2️⃣ map() – নতুন array বানায় ⭐
+
+👉 map = পুরনো array → নতুন array
+
+let numbers = [1, 2, 3, 4];
+
+let double = numbers.map(function (num) {
+  return num * 2;
+});
+
+console.log(double);
+
+
+📌 Output:
+
+[2, 4, 6, 8]
+
+
+✔ Original array change হয় না
+
+🔹 3️⃣ filter() – condition দিয়ে select করা
+
+👉 filter = যেগুলো condition pass করবে শুধু সেগুলো
+
+let numbers = [1, 2, 3, 4, 5, 6];
+
+let even = numbers.filter(function (num) {
+  return num % 2 = = = 0;
+});
+
+console.log(even);
+
+
+📌 Output:
+
+[2, 4, 6]
+
+🔹 4️⃣ find() – প্রথম match খোঁজে
+
+👉 find = প্রথম যেটা match করবে সেটাই দেবে
+
+let users = ["Rajat", "Amit", "Suman"];
+
+let result = users.find(function (name) {
+  return name = = = "Amit";
+});
+
+console.log(result);
+
+
+📌 Output:
+
+Amit
+
+🔹 5️⃣ Arrow Function version (Modern)
+let numbers = [1, 2, 3, 4];
+
+let square = numbers.map(num => num * num);
+
+let odd = numbers.filter(num => num % 2 !== 0);
+
+numbers.forEach(num => console.log(num));
+
+🔹 6️⃣ Real-life Example (Products)
+let prices = [100, 200, 300];
+
+let gstPrices = prices.map(price => price + 18);
+
+let expensive = prices.filter(price => price > 150);
+
+console.log(gstPrices);
+console.log(expensive);
+
+🔹 7️⃣ Difference Table (Interview Ready)
+Method	Return	Use
+forEach	❌	Loop only
+map	✅ New array	Modify data
+filter	✅ New array	Select data
+find	✅ One value	Find single item
+🔹 8️⃣ Common Mistakes ❌
+
+❌ forEach দিয়ে new array আশা করা
+❌ map এ return ভুলে যাওয়া
+❌ filter এ condition না দেওয়া
+
+✅ Day 11 শেষ হলে তুমি পারবে:
+
+✔ Real data handle করতে
+✔ Clean modern JS লিখতে
+✔ Interview question solve করতে -->
+
+<!-- Array Methods – Deep Explanation with Syntax
+🔹 0️⃣ Basic Syntax (সবগুলোর common structure)
+
+সব array method এ একটা callback function থাকে।
+
+array.method(function (element, index, array) {
+  // logic
+});
+
+Parameters মানে:
+
+element → current value
+
+index → position (optional)
+
+array → original array (rarely used)
+
+🔹 1️⃣ forEach() — Loop only ❌ return নেই
+Syntax:
+array.forEach(function (element, index, array) {
+  // code
+});
+
+Example:
+let fruits = ["Apple", "Banana", "Mango"];
+
+fruits.forEach(function (item, index) {
+  console.log(index, item);
+});
+
+
+📌 Output:
+
+0 Apple
+1 Banana
+2 Mango
+
+
+👉 forEach কিছু return করে না
+
+❌ ভুল ধারণা:
+
+let result = fruits.forEach(item => item); // undefined
+
+🔹 2️⃣ map() — New array বানায় ⭐⭐⭐
+Syntax:
+let newArray = array.map(function (element, index, array) {
+  return newValue;
+});
+
+Example:
+let numbers = [1, 2, 3, 4];
+
+let double = numbers.map(function (num) {
+  return num * 2;
+});
+
+console.log(double);
+
+
+📌 Output:
+
+[2, 4, 6, 8]
+
+
+👉 return না দিলে → undefined
+
+❌ ভুল:
+
+numbers.map(num => {
+  num * 2; // return নাই
+});
+
+🔹 3️⃣ filter() — Condition true হলে রাখে
+Syntax:
+let newArray = array.filter(function (element, index, array) {
+  return condition; // true / false
+});
+
+Example:
+let ages = [12, 18, 25, 16, 30];
+
+let adults = ages.filter(function (age) {
+  return age >= 18;
+});
+
+console.log(adults);
+
+
+📌 Output:
+
+[18, 25, 30]
+
+
+👉 true → রাখে
+👉 false → বাদ দেয়
+
+🔹 4️⃣ find() — First match only
+Syntax:
+let value = array.find(function (element, index, array) {
+  return condition;
+});
+
+Example:
+let users = [
+  { name: "Rajat", age: 22 },
+  { name: "Amit", age: 30 },
+  { name: "Suman", age: 25 }
+];
+
+let user = users.find(function (u) {
+  return u.age > 23;
+});
+
+console.log(user);
+
+
+📌 Output:
+
+{ name: "Amit", age: 30 }
+
+
+👉 শুধু প্রথম match
+
+🔹 5️⃣ Arrow Function Short Syntax (Modern)
+Normal:
+numbers.map(function (n) {
+  return n * 2;
+});
+
+Arrow:
+numbers.map(n => n * 2);
+
+
+📌 Single line → return auto
+
+🔹 6️⃣ Real Project Example (Cart)
+let cart = [
+  { product: "Mobile", price: 12000 },
+  { product: "Laptop", price: 55000 },
+  { product: "Mouse", price: 500 }
+];
+
+// 1. All prices with GST
+let gst = cart.map(item => item.price + 18);
+
+// 2. Expensive items
+let expensive = cart.filter(item => item.price > 1000);
+
+// 3. Find laptop
+let laptop = cart.find(item => item.product === "Laptop");
+
+console.log(gst);
+console.log(expensive);
+console.log(laptop);
+
+🔹 7️⃣ Difference এক লাইনে 🧠
+Method	Return	Use
+forEach	❌	Loop
+map	✅ array	Transform
+filter	✅ array	Select
+find	✅ object/value	First match
+🔹 8️⃣ Practice (নিজে solve করো)
+let nums = [5, 10, 15, 20];
+
+// 1. 10 দিয়ে multiply
+// 2. 15 এর বেশি select
+// 3. 20 find কর -->
+
+<!-- Array reduce() – Full & Clear Explanation
+🔹 reduce() আসলে কী করে?
+
+👉 reduce = অনেকগুলো value → একটাই value বানানো
+
+Examples:
+
+সব number যোগ করা
+
+Total price বের করা
+
+Average
+
+Object বানানো
+
+Count করা
+
+🔹 reduce() Basic Syntax (সবচেয়ে important)
+array.reduce(function (accumulator, currentValue, index, array) {
+  return newAccumulator;
+}, initialValue);
+
+🔹 Parameter সহজ করে:
+Name	মানে
+accumulator	এখন পর্যন্ত result
+currentValue	বর্তমান element
+initialValue	শুরু মান
+🔹 Example 1: Array sum (সবচেয়ে common)
+let numbers = [10, 20, 30];
+
+let total = numbers.reduce(function (acc, curr) {
+  return acc + curr;
+}, 0);
+
+console.log(total);
+
+
+📌 Flow:
+
+acc = 0, curr = 10 → 10
+
+acc = 10, curr = 20 → 30
+
+acc = 30, curr = 30 → 60
+
+🔹 Example 2: Arrow Function version
+let total = numbers.reduce((acc, curr) => acc + curr, 0);
+
+🔹 Example 3: Cart total price (Real-life)
+let cart = [
+  { item: "Mobile", price: 12000 },
+  { item: "Laptop", price: 55000 },
+  { item: "Mouse", price: 500 }
+];
+
+let bill = cart.reduce((sum, product) => {
+  return sum + product.price;
+}, 0);
+
+console.log(bill);
+
+🔹 Example 4: Count items (interview favourite)
+let fruits = ["apple", "banana", "apple", "mango", "banana"];
+
+let count = fruits.reduce((acc, fruit) => {
+  acc[fruit] = (acc[fruit] || 0) + 1;
+  return acc;
+}, {});
+
+console.log(count);
+
+
+📌 Output:
+
+{ apple: 2, banana: 2, mango: 1 }
+
+🔹 Example 5: Max number বের করা
+let nums = [10, 45, 22, 99, 5];
+
+let max = nums.reduce((acc, curr) => {
+  return curr > acc ? curr : acc;
+});
+
+console.log(max);
+
+
+📌 এখানে initialValue দিইনি → acc = first element
+
+🔹 reduce vs map vs filter (Clear difference)
+Method	Result
+map	New array
+filter	New array
+reduce	Any single value
+🔹 Common Mistakes ❌
+
+❌ return ভুলে যাওয়া
+❌ initialValue না দেওয়া
+❌ reduce দিয়ে simple map/filter করা
+
+🔹 One Line Rule 🧠
+
+reduce তখনই ব্যবহার করো, যখন final result একটা value -->
+
+<!-- Day 12: Objects in JavaScript
+📌 আজ তুমি শিখবে
+
+Object কী
+
+Object syntax
+
+Data access (dot / bracket)
+
+Update / add / delete
+
+Nested object
+
+Object + array real example
+
+🔹 1️⃣ Object কী? (Simple ভাষায়)
+
+👉 Object = key : value এর জোড়া
+
+Real life:
+
+একজন মানুষ =
+
+name
+
+age
+
+city
+
+সব আলাদা variable না রেখে → এক object
+
+🔹 2️⃣ Object বানানোর Syntax (সবচেয়ে basic)
+let person = {
+  name: "Rajat",
+  age: 22,
+  city: "Kolkata"
+};
+
+
+👉 এখানে:
+
+name, age, city = key
+
+"Rajat", 22, "Kolkata" = value
+
+🔹 3️⃣ Object থেকে data access করা
+✅ Dot notation (সবচেয়ে common)
+console.log(person.name); // Rajat
+console.log(person.age);  // 22
+
+✅ Bracket notation
+console.log(person["city"]); // Kolkata
+
+
+📌 Bracket দরকার হয় যখন key dynamic
+
+🔹 4️⃣ Object value change করা
+person.age = 23;
+console.log(person.age); // 23
+
+🔹 5️⃣ Object এ নতুন property add করা
+person.country = "India";
+
+console.log(person);
+
+🔹 6️⃣ Object থেকে property delete করা
+delete person.city;
+
+console.log(person);
+
+🔹 7️⃣ Nested Object (Object এর ভেতরে Object)
+let user = {
+  name: "Rajat",
+  address: {
+    city: "Kolkata",
+    pin: 700001
+  }
+};
+
+Access:
+console.log(user.address.city); // Kolkata
+
+🔹 8️⃣ Object এর ভেতরে Array
+let student = {
+  name: "Amit",
+  subjects: ["Math", "English", "Science"]
+};
+
+console.log(student.subjects[1]); // English
+
+🔹 9️⃣ Array of Objects (🔥 Real Project Data)
+let users = [
+  { name: "Rajat", age: 22 },
+  { name: "Amit", age: 30 },
+  { name: "Suman", age: 25 }
+];
+
+Example: age > 23 filter
+let result = users.filter(user => user.age > 23);
+console.log(result);
+
+🔹 🔟 Loop Object (basic intro)
+for (let key in person) {
+  console.log(key, person[key]);
+}
+
+🔹 1️⃣1️⃣ Common Mistakes ❌
+
+❌ person[name] (name variable না থাকলে error)
+❌ Dot vs bracket গুলিয়ে ফেলা
+❌ Nested access ভুল করা
+
+🟢 Object এক লাইনে বুঝে নাও 🧠
+
+Object = related data এক জায়গায় রাখা
+
+✅ Day 12 শেষ হলে তুমি পারবে:
+
+✔ Object বানাতে
+✔ Data read/update/delete
+✔ Nested data handle
+✔ Real API data বুঝতে -->
+
+<!-- Day 13: Object Methods & this
+📌 আজ তুমি শিখবে
+
+Object এর ভেতরে function (method)
+
+this কী
+
+this কীভাবে কাজ করে
+
+Common mistake
+
+🔹 1️⃣ Object Method কী?
+
+👉 Object এর ভেতরে থাকা function = Method
+
+Syntax:
+let user = {
+  name: "Rajat",
+  greet: function () {
+    console.log("Hello");
+  }
+};
+
+user.greet();
+
+🔹 2️⃣ this মানে কী? (সবচেয়ে সহজ)
+
+👉 this = যে object টা এখন কাজ করছে
+
+Example:
+let user = {
+  name: "Rajat",
+  greet: function () {
+    console.log(this.name);
+  }
+};
+
+user.greet(); // Rajat
+
+
+📌 এখানে this → user
+
+🔹 3️⃣ this ছাড়া vs this দিয়ে
+
+❌ ভুল পদ্ধতি:
+
+let user = {
+  name: "Rajat",
+  greet: function () {
+    console.log(name); // ❌ error
+  }
+};
+
+
+✅ ঠিক:
+
+console.log(this.name);
+
+🔹 4️⃣ Multiple Properties Example
+let product = {
+  name: "Laptop",
+  price: 50000,
+  showPrice: function () {
+    console.log(this.name + " price is " + this.price);
+  }
+};
+
+product.showPrice();
+
+🔹 5️⃣ this in Arrow Function ⚠️ (Very Important)
+
+❌ Arrow function নিজের this বানায় না
+
+let user = {
+  name: "Rajat",
+  greet: () => {
+    console.log(this.name);
+  }
+};
+
+user.greet(); // undefined
+
+
+📌 কারণ this এখানে global কে point করছে
+
+🔹 6️⃣ Correct way (Normal function)
+let user = {
+  name: "Rajat",
+  greet: function () {
+    console.log(this.name);
+  }
+};
+
+🔹 7️⃣ Nested Method Example
+let student = {
+  name: "Amit",
+  marks: [60, 70, 80],
+  total: function () {
+    let sum = 0;
+    this.marks.forEach(mark => {
+      sum += mark;
+    });
+    return sum;
+  }
+};
+
+console.log(student.total());
+
+
+📌 এখানে arrow function দরকার, যাতে this break না হয়
+
+🔹 8️⃣ Common this Mistakes ❌
+
+❌ Method এ arrow function ব্যবহার
+❌ this কে variable ভেবে ব্যবহার
+❌ Browser vs Node this confusion
+
+🔹 9️⃣ One Line Rule 🧠
+
+Object method হলে → normal function + this
+
+✅ Day 13 শেষ হলে তুমি পারবে:
+
+✔ Object method লিখতে
+✔ this বুঝতে
+✔ Real project logic handle করতে -->
+
+<!-- Day 14: Practice Day
+🧩 Practice 1: Total Price (reduce)
+let cart = [
+  { item: "Mobile", price: 12000 },
+  { item: "Laptop", price: 55000 },
+  { item: "Mouse", price: 500 }
+];
+
+// 👉 সব product এর total price বের কর
+
+
+Expected Output:
+
+67500
+
+🧩 Practice 2: Adult Users (filter)
+let users = [
+  { name: "Rajat", age: 22 },
+  { name: "Amit", age: 16 },
+  { name: "Suman", age: 25 }
+];
+
+// 👉 age >= 18 শুধু তাদের বের কর
+
+🧩 Practice 3: Names Array (map)
+let users = [
+  { name: "Rajat", age: 22 },
+  { name: "Amit", age: 30 },
+  { name: "Suman", age: 25 }
+];
+
+// 👉 শুধু নামের একটা array বানাও
+
+
+Expected Output:
+
+["Rajat", "Amit", "Suman"]
+
+🧩 Practice 4: Count Category (reduce)
+let products = ["mobile", "laptop", "mobile", "tablet", "laptop"];
+
+// 👉 প্রতিটা product কয়বার আছে count কর
+
+
+Expected Output:
+
+{ mobile: 2, laptop: 2, tablet: 1 }
+
+🧩 Practice 5: Object Method + this
+let student = {
+  name: "Amit",
+  marks: [60, 70, 80],
+  // 👉 totalMarks() method বানাও
+};
+
+
+Expected Output:
+
+210
+
+✅ Solutions (দেখে মিলাও)
+✔ Solution 1
+let total = cart.reduce((sum, p) => sum + p.price, 0);
+console.log(total);
+
+✔ Solution 2
+let adults = users.filter(user => user.age >= 18);
+console.log(adults);
+
+✔ Solution 3
+let names = users.map(user => user.name);
+console.log(names);
+
+✔ Solution 4
+let count = products.reduce((acc, item) => {
+  acc[item] = (acc[item] || 0) + 1;
+  return acc;
+}, {});
+
+console.log(count);
+
+✔ Solution 5
+let student = {
+  name: "Amit",
+  marks: [60, 70, 80],
+  totalMarks: function () {
+    return this.marks.reduce((sum, m) => sum + m, 0);
+  }
+};
+
+console.log(student.totalMarks());
+
+🧠 Day 14 শেষে তুমি পারবে
+
+✔ Real data handle করতে
+✔ Logic combine করতে
+✔ Interview-level questions solve করতে -->
+
+<!-- querySelector() – Full Detailed Explanation
+🔹 querySelector আসলে কী?
+
+👉 querySelector = CSS selector ব্যবহার করে HTML element ধরা
+
+এক কথায়:
+
+যেভাবে CSS লিখো, সেভাবেই element ধরো
+
+🔹 Basic Syntax (মাথায় গেঁথে নাও)
+document.querySelector("CSS selector");
+
+
+📌 এটা সবসময় প্রথম matching element দেয়
+
+🔹 Example HTML
+<h1 id="title">Hello</h1>
+<p class="text">Paragraph 1</p>
+<p class="text">Paragraph 2</p>
+
+🔹 1️⃣ ID দিয়ে ধরার নিয়ম (#)
+let heading = document.querySelector("#title");
+console.log(heading.innerText);
+
+
+📌 Rule:
+
+# → id
+
+🔹 2️⃣ Class দিয়ে ধরার নিয়ম (.)
+let para = document.querySelector(".text");
+console.log(para.innerText);
+
+
+⚠️ এখানে ২টা .text আছে
+👉 কিন্তু querySelector শুধু প্রথমটা নেবে
+
+🔹 3️⃣ Tag দিয়ে ধরার নিয়ম
+let p = document.querySelector("p");
+console.log(p.innerText);
+
+
+📌 প্রথম <p> element
+
+🔹 4️⃣ Nested selector (Advanced but useful)
+HTML:
+<div class="box">
+  <p>Hello</p>
+</div>
+
+JS:
+let text = document.querySelector(".box p");
+console.log(text.innerText);
+
+
+👉 .box এর ভেতরের p
+
+🔹 5️⃣ Attribute selector
+HTML:
+<input type="text" />
+<input type="password" />
+
+JS:
+let pass = document.querySelector('input[type="password"]');
+
+
+📌 খুব কাজে লাগে form এ
+
+🔹 6️⃣ Change text / style using querySelector
+let h1 = document.querySelector("#title");
+
+h1.innerText = "Welcome Rajat";
+h1.style.color = "blue";
+
+🔹 7️⃣ querySelector বনাম getElementById
+Feature	querySelector	getElementById
+Selector	CSS style	Only id
+Flexibility	⭐⭐⭐⭐	⭐
+Speed	Slight slow	Fast
+Modern	✅	Old but OK
+
+👉 Modern JS → querySelector
+
+🔹 8️⃣ Common Mistakes ❌ (খুব important)
+❌ # / . না দেওয়া
+document.querySelector("title"); // ❌
+
+✅ ঠিক:
+document.querySelector("#title");
+
+❌ Multiple element আশা করা
+document.querySelector(".text"); // শুধু ১টা দেয়
+
+
+👉 সব চাইলে ব্যবহার করো 👇
+
+🔹 9️⃣ querySelectorAll (Difference বুঝে নাও)
+let paras = document.querySelectorAll(".text");
+console.log(paras);
+
+
+📌 Output:
+
+NodeList(2) [p, p]
+
+Loop:
+paras.forEach(p => {
+  p.style.color = "red";
+});
+
+🔹 🔟 Real Button Click Example
+HTML:
+<button id="btn">Click</button>
+<p id="msg"></p>
+
+JS:
+let btn = document.querySelector("#btn");
+let msg = document.querySelector("#msg");
+
+btn.addEventListener("click", () => {
+  msg.innerText = "Button Clicked!";
+});
+
+🧠 One Line Rule (Interview line)
+
+querySelector returns the first element that matches a CSS selector.
+
+✅ এখন তুমি জানো:
+
+✔ ID / class / tag selector
+✔ Nested selector
+✔ Attribute selector
+✔ querySelector vs querySelectorAll
+✔ Real DOM usage -->
+
+<!-- Day 16: DOM Manipulation
+
+আজ আমরা শিখব—
+
+Style change
+
+Class add / remove / toggle
+
+Element create করা
+
+Element remove করা
+
+Real button click example
+
+🔹 1️⃣ Style change (JS দিয়ে CSS)
+HTML
+<h1 id="title">Hello World</h1>
+
+JS
+let title = document.querySelector("#title");
+
+title.style.color = "red";
+title.style.fontSize = "40px";
+title.style.backgroundColor = "yellow";
+
+
+📌 Rule:
+
+CSS background-color → JS এ backgroundColor
+
+CSS font-size → JS এ fontSize
+
+🔹 2️⃣ classList (সবচেয়ে important)
+
+👉 Direct style না দিয়ে class use করাই best practice
+
+CSS
+.active {
+  color: white;
+  background: green;
+  padding: 10px;
+}
+
+JS
+let title = document.querySelector("#title");
+
+// add class
+title.classList.add("active");
+
+// remove class
+title.classList.remove("active");
+
+// toggle class
+title.classList.toggle("active");
+
+
+📌 toggle = থাকলে remove, না থাকলে add
+
+🔹 3️⃣ Button click এ class toggle (🔥 real use)
+HTML
+<button id="btn">Click Me</button>
+<h2 id="text">Hello</h2>
+
+JS
+let btn = document.querySelector("#btn");
+let text = document.querySelector("#text");
+
+btn.addEventListener("click", () => {
+  text.classList.toggle("active");
+});
+
+
+👉 Dark mode / show-hide এ এইটাই use হয়
+
+🔹 4️⃣ Element create করা (Very Important)
+HTML
+<div id="box"></div>
+
+JS
+let box = document.querySelector("#box");
+
+let p = document.createElement("p");
+p.innerText = "This is new paragraph";
+
+box.appendChild(p);
+
+
+📌 JS দিয়ে HTML বানানো = Dynamic website
+
+🔹 5️⃣ Multiple element create (Loop)
+let ul = document.querySelector("ul");
+
+let items = ["Apple", "Banana", "Mango"];
+
+items.forEach(item => {
+  let li = document.createElement("li");
+  li.innerText = item;
+  ul.appendChild(li);
+});
+
+🔹 6️⃣ Element remove করা
+HTML
+<p id="msg">Hello</p>
+<button id="del">Delete</button>
+
+JS
+let msg = document.querySelector("#msg");
+let del = document.querySelector("#del");
+
+del.addEventListener("click", () => {
+  msg.remove();
+});
+
+🔹 7️⃣ innerHTML vs createElement (Interview)
+
+❌ Bad (unsafe)
+
+box.innerHTML += "<p>Hello</p>";
+
+
+✅ Good
+
+let p = document.createElement("p");
+p.innerText = "Hello";
+box.appendChild(p);
+
+🔹 8️⃣ Common Mistakes ❌
+
+❌ CSS class আগে বানাওনি
+❌ JS file body এর আগে load
+❌ classList.toggle না বোঝা
+
+🧠 One-line summary
+
+DOM Manipulation = JS দিয়ে HTML change করা
+
+✅ Day 16 শেষে তুমি পারবে:
+
+✔ Style change
+✔ Class handle
+✔ Dynamic element create
+✔ Button click logic -->
+
+<!-- <select id="city">
+  <option>Kolkata</option>
+  <option>Delhi</option>
+</select>
+
+<p id="show"></p>
+
+<script>
+  let city = document.querySelector("#city");
+  let show = document.querySelector("#show");
+
+  city.addEventListener("change", () => {
+    show.innerText = city.value;
+  });
+</script> -->
+
+<!-- Day 17 Preview
+
+👉 Events (click, input, change, submit)
+👉 Form handle করা
+
+বলুন ভাই:
+
+“Day 17 শুরু কর”
+
+“DOM mini project বানাই”
+
+“classList practice চাই”
+
+আমি আছি 💪
+
+17
+
+চলুন ভাই 👍
+এখন শুরু করছি JavaScript – Day 17
+আজকের টপিক 👉 Events (User কী করলে JS কীভাবে ধরবে)
+
+🟢 Day 17: Events in JavaScript
+
+আজ তুমি শিখবে—
+
+Event কী
+
+addEventListener
+
+Common events (click, input, change, submit)
+
+Real-life examples
+
+Common mistakes
+
+🔹 1️⃣ Event মানে কী? (Simple)
+
+👉 Event = User কিছু একটা করল
+
+Examples:
+
+Button click
+
+Keyboard typing
+
+Form submit
+
+Mouse hover
+
+👉 JS বলে:
+
+“User এটা করলে আমি এটা করব”
+
+🔹 2️⃣ Event ধরার Best Way: addEventListener ⭐
+Syntax:
+element.addEventListener("eventName", function () {
+  // code
+});
+
+🔹 3️⃣ Click Event (সবচেয়ে common)
+HTML
+<button id="btn">Click Me</button>
+<p id="msg"></p>
+
+JS
+let btn = document.querySelector("#btn");
+let msg = document.querySelector("#msg");
+
+btn.addEventListener("click", () => {
+  msg.innerText = "Button Clicked!";
+});
+
+🔹 4️⃣ input Event (Live typing ধরতে)
+HTML
+<input type="text" id="name" />
+<p id="output"></p>
+
+JS
+let input = document.querySelector("#name");
+let output = document.querySelector("#output");
+
+input.addEventListener("input", () => {
+  output.innerText = input.value;
+});
+
+
+👉 User টাইপ করলেই text update
+
+🔹 5️⃣ change Event (Dropdown / checkbox)
+HTML
+<select id="city">
+  <option>Kolkata</option>
+  <option>Delhi</option>
+</select>
+
+<p id="show"></p>
+
+JS
+let city = document.querySelector("#city");
+let show = document.querySelector("#show");
+
+city.addEventListener("change", () => {
+  show.innerText = city.value;
+});
+
+
+📌 change → value change হলে একবার fire
+
+🔹 6️⃣ submit Event (Form handle) ⭐⭐⭐
+HTML
+<form id="myForm">
+  <input type="text" id="username" />
+  <button type="submit">Submit</button>
+</form>
+
+JS
+let form = document.querySelector("#myForm");
+
+form.addEventListener("submit", (e) => {
+  e.preventDefault(); // page reload বন্ধ
+  console.log("Form submitted");
+});
+
+🔹 7️⃣ event object (e) বোঝা
+btn.addEventListener("click", (e) => {
+  console.log(e);
+});
+
+
+Useful properties:
+
+e.target
+
+e.type
+
+e.preventDefault()
+
+🔹 8️⃣ Multiple events same element
+btn.addEventListener("mouseenter", () => {
+  console.log("Mouse In");
+});
+
+btn.addEventListener("mouseleave", () => {
+  console.log("Mouse Out");
+});
+
+🔹 9️⃣ ❌ Common Mistakes
+
+❌ onclick="..." use করা
+❌ JS body এর আগে load
+❌ preventDefault() না দেওয়া (form)
+
+👉 ✅ Always:
+
+addEventListener
+
+🧠 One-line rule
+
+Event = User action → JS reaction
+
+✅ Day 17 শেষ হলে তুমি পারবে:
+
+✔ Click / input / submit handle
+✔ Form validation শুরু করতে
+✔ Interactive website বানাতে -->
+
+<!-- Day 18: Form Validation in JavaScript
+📌 আজ তুমি শিখবে
+
+Form submit ধরতে
+
+preventDefault() কেন দরকার
+
+Input value check
+
+Error message দেখানো
+
+Simple real-life validation
+
+🔹 1️⃣ Form Validation মানে কী?
+
+👉 User ভুল data দিলে তাকে সঙ্গে সঙ্গে জানানো
+
+Examples:
+
+Empty username ❌
+
+Password ছোট ❌
+
+Email format ভুল ❌
+
+🔹 2️⃣ Basic Form Structure
+HTML
+<form id="loginForm">
+  <input type="text" id="username" placeholder="Username" />
+  <br /><br />
+  <input type="password" id="password" placeholder="Password" />
+  <br /><br />
+  <button type="submit">Login</button>
+  <p id="error" style="color:red;"></p>
+</form>
+
+🔹 3️⃣ Submit Event + preventDefault ⭐
+JS
+let form = document.querySelector("#loginForm");
+let error = document.querySelector("#error");
+
+form.addEventListener("submit", (e) => {
+  e.preventDefault(); // page reload বন্ধ
+});
+
+
+📌 না দিলে page reload হয়ে যাবে
+
+🔹 4️⃣ Input value নেওয়া
+let username = document.querySelector("#username").value;
+let password = document.querySelector("#password").value;
+
+🔹 5️⃣ Empty Field Validation
+if (username === "" || password === "") {
+  error.innerText = "All fields are required";
+}
+
+🔹 6️⃣ Password Length Validation
+if (password.length < 6) {
+  error.innerText = "Password must be at least 6 characters";
+}
+
+🔹 7️⃣ Full Validation Example (🔥 Very Important)
+form.addEventListener("submit", (e) => {
+  e.preventDefault();
+
+  let username = document.querySelector("#username").value;
+  let password = document.querySelector("#password").value;
+
+  if (username === "" || password === "") {
+    error.innerText = "All fields are required";
+  } else if (password.length < 6) {
+    error.innerText = "Password must be at least 6 characters";
+  } else {
+    error.style.color = "green";
+    error.innerText = "Login successful!";
+  }
+});
+
+🔹 8️⃣ Real-life Tip 💡
+
+❌ Alert ব্যবহার কোরো না
+✅ Page-এর ভেতর message দেখাও
+
+🔹 9️⃣ Common Mistakes ❌
+
+❌ .value ভুলে যাওয়া
+❌ preventDefault() না দেওয়া
+❌ Multiple error একসাথে না handle করা
+
+🧠 One-line summary
+
+Form validation = submit এর আগে data check করা
+
+✅ Day 18 শেষে তুমি পারবে:
+
+✔ Login / Signup validation
+✔ Error message show
+✔ Real form logic -->
+
+<!-- Day 19: Mini Projects
+🧩 Project 1: Counter App (Most Basic but Powerful)
+👉 কী শিখবে
+
+click event
+
+innerText update
+
+logic build
+
+HTML
+<h2 id="count">0</h2>
+<button id="inc">+</button>
+<button id="dec">-</button>
+
+JS
+let count = 0;
+let display = document.querySelector("#count");
+
+document.querySelector("#inc").addEventListener("click", () => {
+  count++;
+  display.innerText = count;
+});
+
+document.querySelector("#dec").addEventListener("click", () => {
+  count--;
+  display.innerText = count;
+});
+
+🧩 Project 2: Show / Hide Password (Very Common)
+👉 কী শিখবে
+
+input type change
+
+toggle logic
+
+HTML
+<input type="password" id="password" />
+<button id="toggle">Show</button>
+
+JS
+let pass = document.querySelector("#password");
+let btn = document.querySelector("#toggle");
+
+btn.addEventListener("click", () => {
+  if (pass.type === "password") {
+    pass.type = "text";
+    btn.innerText = "Hide";
+  } else {
+    pass.type = "password";
+    btn.innerText = "Show";
+  }
+});
+
+🧩 Project 3: Simple Login Validation (Real Website Logic)
+👉 কী শিখবে
+
+form submit
+
+preventDefault
+
+condition logic
+
+HTML
+<form id="loginForm">
+  <input type="text" id="user" placeholder="Username" />
+  <br /><br />
+  <input type="password" id="pass" placeholder="Password" />
+  <br /><br />
+  <button type="submit">Login</button>
+  <p id="msg"></p>
+</form>
+
+JS
+let form = document.querySelector("#loginForm");
+let msg = document.querySelector("#msg");
+
+form.addEventListener("submit", (e) => {
+  e.preventDefault();
+
+  let user = document.querySelector("#user").value;
+  let pass = document.querySelector("#pass").value;
+
+  if (user === "" || pass === "") {
+    msg.style.color = "red";
+    msg.innerText = "All fields are required";
+  } else {
+    msg.style.color = "green";
+    msg.innerText = "Login Successful";
+  }
+});
+
+🔴 Common Mistakes (নিজে check করো)
+
+❌ JS file body এর আগে
+❌ Wrong id name
+❌ .value ভুলে যাওয়া
+
+🧠 Day 19 এক লাইনে
+
+Mini project = সব শেখা জিনিস একসাথে ব্যবহার -->
